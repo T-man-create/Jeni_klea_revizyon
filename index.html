@@ -315,6 +315,14 @@ d|Pourquoi les pays commercent-ils entre eux ?|Pour obtenir ce qu’ils ne produ
 d|Pourquoi le taux de change est-il important ?|Il influence le commerce international et le prix des importations|
 d|Qui est considéré comme chômeur ?|Une personne sans emploi, disponible et à la recherche d’un travail|
 d|Quels sont les trois grands secteurs de l’économie ?|Primaire, secondaire et tertiaire|`);
+addRaw(5,`t|Comment appelle-t-on une ouverture de la croûte terrestre par laquelle s’échappent lave, gaz et cendres ?|Un volcan|volcan
+t|Comment appelle-t-on la couche liquide du noyau terrestre ?|Le noyau externe|externe
+t|Comment appelle-t-on la couche solide au centre de la Terre ?|Le noyau interne|interne
+t|Comment appelle-t-on une formation calcaire qui s’élève du sol d’une grotte ?|Une stalagmite|stalagmite
+t|Comment appelle-t-on la théorie qui explique les mouvements des plaques de la lithosphère ?|La tectonique des plaques|tectonique
+d|Qu’est-ce qu’une montagne ?|Une longue élévation naturelle du relief|
+d|Qu’est-ce qu’une vallée ?|Une dépression allongée entre deux reliefs|
+d|Qu’est-ce qu’une grotte ?|Une cavité naturelle creusée dans une roche|`);
 addRaw(6,`n|Qu'est-ce que l'alimentation ?|L'introduction de substances dans l'organisme pour satisfaire ses besoins|introduction
 n|Qu'est-ce que la nutrition ?|L'ensemble des fonctions permettant à l'organisme d'utiliser les aliments et les nutriments|ensemble
 n|Quelles sont les principales fonctions physiologiques liées à la nutrition ?|La digestion, la respiration, la circulation, l'excrétion et le métabolisme|digestion
@@ -334,15 +342,7 @@ n|Pourquoi les vitamines sont-elles indispensables aux réactions enzymatiques ?
 n|Comment appelle-t-on une maladie provoquée par une insuffisance de vitamines dans l'organisme ?|Une hypovitaminose|hypovitaminose
 n|Comment appelle-t-on un excès de vitamines dans l'organisme ?|Une hypervitaminose|hypervitaminose
 n|Qu'est-ce que l'homéostasie ?|Le maintien de l'équilibre intérieur de l'organisme|equilibre`);
-addRaw(5,`t|Comment appelle-t-on une ouverture de la croûte terrestre par laquelle s’échappent lave, gaz et cendres ?|Un volcan|volcan
-t|Comment appelle-t-on la couche liquide du noyau terrestre ?|Le noyau externe|externe
-t|Comment appelle-t-on la couche solide au centre de la Terre ?|Le noyau interne|interne
-t|Comment appelle-t-on une formation calcaire qui s’élève du sol d’une grotte ?|Une stalagmite|stalagmite
-t|Comment appelle-t-on la théorie qui explique les mouvements des plaques de la lithosphère ?|La tectonique des plaques|tectonique
-d|Qu’est-ce qu’une montagne ?|Une longue élévation naturelle du relief|
-d|Qu’est-ce qu’une vallée ?|Une dépression allongée entre deux reliefs|
-d|Qu’est-ce qu’une grotte ?|Une cavité naturelle creusée dans une roche|`);
-var st={cats:{0:1,1:1,2:1,3:1,4:1,5:1},type:"all",len:20,list:[],i:0,score:0,wrong:[],done:false};
+var st={cats:{0:1,1:1,2:1,3:1,4:1,5:1,6:1},type:"all",len:20,list:[],i:0,score:0,wrong:[],done:false};
 function $(i){return document.getElementById(i)}
 function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
 function pool(){return Q.filter(function(x){return st.cats[x.c]&&(x.g?(st.type!=="e"||x.k):(st.type==="all"||st.type===x.t))})}
