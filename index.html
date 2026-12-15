@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Quiz de révision – Actualités &amp; culture générale</title>
+<meta name="claude:search" content="Quiz de révision en français pour élèves de S1 à S4 préparant un concours. Mélange de QCM et de questions à réponse écrite sur l’actualité d’Haïti, l’actualité internationale, la culture générale, la philosophie, l’économie et la géologie, avec correction, explications et score final.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--mu:#5d6475;--ac:#1d4ed8;--acx:#fff;--ok:#157347;--okb:#e3f5ea;--ko:#b42318;--kob:#fdeceb;--bd:#d9dde8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141b;--card:#1b1e28;--tx:#eceef5;--mu:#9aa1b5;--ac:#6f9bff;--acx:#0b1220;--ok:#5fd28b;--okb:#13301f;--ko:#ff8a80;--kob:#3a1715;--bd:#323749;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.5rem;margin:.2em 0}h2{font-size:1.15rem;margin:.2em 0 .6em}
+.mu{color:var(--mu);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin:14px 0}
+.badge{display:inline-block;background:var(--okb);color:var(--ok);border-radius:99px;padding:2px 10px;font-size:.8rem;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:8px 14px;font:inherit;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+button.btn{background:var(--ac);color:var(--acx);border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer;width:100%;margin-top:10px}
+button.btn.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+button:disabled{opacity:.5;cursor:default}
+.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .25s}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin:8px 0;font:inherit;cursor:pointer}
+.opt.ok{background:var(--okb);border-color:var(--ok)}.opt.ko{background:var(--kob);border-color:var(--ko)}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--bd);border-radius:10px;font:inherit;background:var(--card);color:var(--tx);margin-top:6px}
+.fb{margin-top:12px;padding:12px;border-radius:10px}.fb.ok{background:var(--okb)}.fb.ko{background:var(--kob)}
+.cat{font-size:.8rem;font-weight:700;color:var(--ac);text-transform:uppercase;letter-spacing:.04em}
+.big{font-size:2.6rem;font-weight:800;margin:.1em 0}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+<div id="home">
+  <h1>Quiz de révision</h1>
+  <p class="mu">Actualités, culture générale, philosophie, économie, géologie · S1 à S4</p>
+  <span class="badge">Mis à jour le 14 décembre 2026</span>
+  <div class="card">
+    <h2>1. Choisis tes thèmes</h2>
+    <div class="row" id="cats"></div>
+    <h2 style="margin-top:14px">2. Type de questions</h2>
+    <div class="row" id="types"></div>
+    <h2 style="margin-top:14px">3. Nombre de questions</h2><div class="row" id="lens"></div>
+    <p class="mu" id="count"></p>
+    <button class="btn" id="go">Commencer</button>
+  </div>
+  <p class="mu">Les questions d’actualité portent la date de leur source. La situation évolue vite : en cas de doute, vérifie auprès de ton professeur.</p>
+</div>
+
+<div id="quiz" class="hide">
+  <div class="bar"><i id="pb"></i></div>
+  <p class="mu" id="pn"></p>
+  <div class="card">
+    <div class="cat" id="qc"></div>
+    <h2 id="qt"></h2>
+    <div id="qa"></div>
+    <div id="fb"></div>
+    <button class="btn hide" id="next">Suivant</button>
+  </div>
+</div>
+
+<div id="end" class="hide">
+  <div class="card" style="text-align:center">
+    <div class="mu">Ton score</div>
+    <div class="big" id="sc"></div>
+    <p id="msg"></p>
+    <button class="btn" id="redo">Revoir mes erreurs</button>
+    <button class="btn sec" id="home2">Recommencer</button>
+  </div>
+</div>
+</main>
+<script>
+var CATS=["Actualité d’Haïti","Actualité internationale","Culture générale","Philosophie","Économie","Géologie"];
+// t: q = QCM, e = écrit. a: index (QCM) ou mots acceptés sans accents (écrit)
+var Q=[
+{c:0,t:"q",q:"Depuis quelle année Haïti n’a-t-il plus organisé d’élections nationales ?",o:["2010","2016","2021","2024"],a:1,e:"Les derniers parlementaires élus l’ont été en 2016 ; le président Jovenel Moïse a été assassiné en 2021 sans être remplacé par un élu.",s:"Note de conjoncture électorale, 2 déc. 2026"},
+{c:0,t:"e",q:"Que signifie le sigle CEP ?",a:["conseil electoral provisoire"],r:"Conseil électoral provisoire",e:"Le CEP est l’institution chargée d’organiser les élections en Haïti.",s:"CEP, déc. 2026"},
+{c:0,t:"q",q:"Quelle date avait été fixée pour le premier tour de la présidentielle et des législatives ?",o:["30 août 2026","13 décembre 2026","7 février 2026","21 février 2027"],a:1,e:"Le CEP avait proposé le 13 décembre 2026 (second tour le 21 février 2027). Le 6 octobre 2026, le report des premières étapes a été annoncé. Suis les communiqués du CEP pour le nouveau calendrier.",s:"Le Nouvelliste, 6 oct. 2026"},
+{c:0,t:"e",q:"Quel président haïtien a été assassiné en juillet 2021 ? (nom ou prénom)",a:["jovenel","moise"],r:"Jovenel Moïse",e:"Depuis son assassinat, le pays vit une succession d’arrangements politiques de transition.",s:"Note de conjoncture, déc. 2026"},
+{c:0,t:"e",q:"Que signifie le sigle CPT ?",a:["conseil presidentiel de transition"],r:"Conseil présidentiel de transition",e:"Son mandat devait prendre fin le 7 février 2026.",s:"IDEA / Note de conjoncture"},
+{c:0,t:"q",q:"Quelle est la mission principale de la FRG, dont l’ONU veut accélérer le déploiement ?",o:["Organiser les élections","Lutter contre les gangs armés","Distribuer l’aide alimentaire","Reconstruire les routes"],a:1,e:"FRG = Force de répression des gangs, appuyée par l’ONU pour soutenir la Police nationale d’Haïti.",s:"HaitiLibre, 25 sept. 2026"},
+{c:0,t:"e",q:"Que signifie le sigle PNH ?",a:["police nationale"],r:"Police nationale d’Haïti",e:"La PNH mène des opérations contre les groupes armés, par exemple à Gressier en septembre 2026.",s:"HaitiLibre, 25 sept. 2026"},
+{c:0,t:"q",q:"Selon l’enquête Chatham House/Q-Q 2026, qu’est-ce qui concerne plus de 75 % des Haïtiens ?",o:["Ils font confiance aux partis","Ils ont peu ou pas confiance en leur classe politique","Ils veulent quitter le pays","Ils ne connaissent pas le CEP"],a:1,e:"Le manque de confiance envers la classe politique est un enjeu majeur du processus électoral.",s:"Chatham House, 2026"},
+{c:1,t:"q",q:"Quelle ville américaine accueille le sommet du G20 les 14 et 15 décembre 2026 ?",o:["Johannesburg","Londres","Miami","Rio de Janeiro"],a:2,e:"Les États-Unis président le G20 en 2026. Le G20 réunit les grandes économies du monde.",s:"IHP n° 910, 11 déc. 2026"},
+{c:1,t:"e",q:"Que signifie le sigle CPI ?",a:["cour penale internationale"],r:"Cour pénale internationale",e:"La CPI a reçu le prix Sakharov 2026 du Parlement européen.",s:"UNRIC, oct. 2026"},
+{c:1,t:"q",q:"Quel objectif de développement durable (ODD) vise l’eau et l’assainissement, thème de la conférence de l’ONU à Abou Dhabi (8-10 déc. 2026) ?",o:["ODD 2","ODD 4","ODD 6","ODD 13"],a:2,e:"L’ODD 6 vise à garantir l’accès de tous à l’eau et à l’assainissement. La conférence est co-organisée par les Émirats arabes unis et le Sénégal.",s:"UNRIC, déc. 2026"},
+{c:1,t:"q",q:"Dans quel pays la FINUL, force de l’ONU, arrive-t-elle au terme de son mandat le 31 décembre 2026 ?",o:["Liban","Mali","Soudan","Haïti"],a:0,e:"FINUL = Force intérimaire des Nations Unies au Liban.",s:"UNRIC, déc. 2026"},
+{c:1,t:"e",q:"Que signifie le sigle AES, dont la confédération tiendra un sommet à Ouagadougou le 23 décembre 2026 ?",a:["alliance des etats du sahel"],r:"Alliance des États du Sahel",e:"Elle regroupe le Mali, le Burkina Faso et le Niger.",s:"Bamada.net, 9 déc. 2026"},
+{c:1,t:"e",q:"Que signifie le sigle OCS (sommet de Bichkek, septembre 2026) ?",a:["organisation de cooperation de shanghai"],r:"Organisation de coopération de Shanghai",e:"Bichkek est la capitale du Kirghizistan.",s:"ONU, 1er sept. 2026"},
+{c:1,t:"q",q:"Que signifie « COP » dans COP31, qui s’est achevée en novembre 2026 sans accord ?",o:["Conférence des Parties","Comité des Organisations Publiques","Conseil de la Paix","Convention Officielle des Peuples"],a:0,e:"La COP est la conférence annuelle des pays signataires de la convention de l’ONU sur le climat.",s:"UNRIC, 23 nov. 2026"},
+{c:1,t:"q",q:"Quelle journée internationale est célébrée le 10 décembre ?",o:["Journée de l’eau","Journée des droits de l’homme","Journée de la femme","Journée de l’environnement"],a:1,e:"Elle clôture les 16 jours d’activisme contre la violence basée sur le genre (25 nov.–10 déc.).",s:"UNRIC, nov. 2026"},
+{c:2,t:"e",q:"En quelle année Haïti a-t-il proclamé son indépendance ?",a:["1804"],r:"1804 (1er janvier)",e:"Haïti est la première république noire indépendante.",s:""},
+{c:2,t:"e",q:"Quel chef a dirigé l’armée indigène lors de la bataille de Vertières (1803) ?",a:["dessalines"],r:"Jean-Jacques Dessalines",e:"La victoire de Vertières, le 18 novembre 1803, a mené à l’indépendance.",s:""},
+{c:2,t:"q",q:"Où le drapeau haïtien a-t-il été créé, le 18 mai 1803 ?",o:["Gonaïves","Arcahaie","Cap-Haïtien","Jacmel"],a:1,e:"Le 18 mai est la Journée du drapeau et de l’Université.",s:""},
+{c:2,t:"q",q:"Quel est le plus haut sommet d’Haïti ?",o:["Pic la Selle","Morne Cabrit","Citadelle","Pic Macaya"],a:0,e:"Le Pic la Selle culmine à environ 2 680 m, dans le massif de la Selle.",s:""},
+{c:2,t:"e",q:"Quel est le plus long fleuve d’Haïti ?",a:["artibonite"],r:"L’Artibonite",e:"Il prend sa source en République dominicaine et se jette dans le golfe de la Gonâve.",s:""},
+{c:2,t:"e",q:"Que signifie le sigle ONU ?",a:["organisation des nations unies"],r:"Organisation des Nations Unies",e:"Fondée en 1945, son siège est à New York.",s:""},
+{c:2,t:"q",q:"Quelle année a vu l’adoption de la Constitution haïtienne actuellement en vigueur (avant amendements) ?",o:["1805","1946","1987","2011"],a:2,e:"La Constitution du 29 mars 1987 a été adoptée après la chute de la dictature des Duvalier.",s:""},
+{c:2,t:"q",q:"Quel écrivain haïtien est l’auteur de « Gouverneurs de la rosée » ?",o:["Jacques Stephen Alexis","Jacques Roumain","Frankétienne","Dany Laferrière"],a:1,e:"Jacques Roumain (1944), roman majeur de la littérature haïtienne.",s:""},
+{c:2,t:"q",q:"Où se trouve le siège de l’Union africaine ?",o:["Nairobi","Addis-Abeba","Dakar","Abuja"],a:1,e:"L’UA a son siège en Éthiopie, à Addis-Abeba.",s:""}
+];
+function addRaw(c,txt){txt.trim().split("\n").forEach(function(l){var p=l.split("|");if(p.length<3)return;Q.push({c:c,t:"q",g:p[0],q:p[1],r:p[2],k:p[3]?p[3].split(","):null,s:"",e:""})})}
+// format : groupe|question|réponse|mots-clés acceptés (sans accents, facultatif)
+addRaw(3,`p|Qui est considéré comme le père de la philosophie occidentale ?|Socrate|socrate
+p|Qui était le maître de Platon ?|Socrate|socrate
+p|Qui était le disciple de Platon ?|Aristote|aristote
+p|Qui est le maître d’Aristote ?|Platon|platon
+p|Qui a été le disciple d’Aristote, devenu roi de Macédoine ?|Alexandre le Grand|alexandre
+p|Qui a fondé l’Académie d’Athènes ?|Platon|platon
+p|Qui a fondé le Lycée ?|Aristote|aristote
+p|Qui est le père de la logique ?|Aristote|aristote
+p|Qui a été condamné à boire la ciguë ?|Socrate|socrate
+p|Qui a utilisé la maïeutique et l’ironie socratique ?|Socrate|socrate
+p|Qui a écrit La République et Le Banquet ?|Platon|platon
+p|Qui a écrit La Politique ?|Aristote|aristote
+p|Qui a développé la théorie des Idées ?|Platon|platon
+p|Qui a développé la théorie des quatre causes ?|Aristote|aristote
+p|Qui est le père du rationalisme moderne, auteur du Discours de la méthode ?|René Descartes|descartes
+p|Qui a dit « Je pense, donc je suis » ?|René Descartes|descartes
+p|Qui a dit « Je sais que je ne sais rien » ?|Socrate|socrate
+p|Qui a dit « L’homme est un animal politique » ?|Aristote|aristote
+p|Qui a dit « L’homme est né libre, et partout il est dans les fers » ?|Jean-Jacques Rousseau|rousseau
+p|Qui a écrit Le Contrat social ?|Jean-Jacques Rousseau|rousseau
+p|Qui a écrit Critique de la raison pure et formulé l’impératif catégorique ?|Emmanuel Kant|kant
+p|Qui a écrit Le Prince ?|Nicolas Machiavel|machiavel
+p|Qui est le père de l’empirisme ?|John Locke|locke
+p|Qui est le père du positivisme et de la sociologie ?|Auguste Comte|comte
+p|Qui est le père du marxisme, auteur du Capital ?|Karl Marx|marx
+p|Qui a écrit Ainsi parlait Zarathoustra et dit « Dieu est mort » ?|Friedrich Nietzsche|nietzsche
+p|Qui est le fondateur de l’existentialisme, auteur de L’Être et le Néant ?|Jean-Paul Sartre|sartre
+p|Qui a dit « L’existence précède l’essence » ?|Jean-Paul Sartre|sartre
+p|Qui est le père de la psychanalyse ?|Sigmund Freud|freud
+p|Quel philosophe est associé au stoïcisme ?|Zénon de Citium|zenon
+p|Quel philosophe est associé à l’épicurisme ?|Épicure|epicure
+p|Quel philosophe est associé au cynisme ?|Diogène|diogene
+p|Quel philosophe est associé au scepticisme ?|Pyrrhon|pyrrhon
+p|Quel philosophe est associé à l’utilitarisme ?|John Stuart Mill|mill
+p|Qui a écrit Le Léviathan ?|Thomas Hobbes|hobbes
+p|Qui a écrit L’Esprit des lois et théorisé la séparation des pouvoirs ?|Montesquieu|montesquieu
+p|Quel philosophe des Lumières a défendu la tolérance dans son Traité sur la tolérance ?|Voltaire|voltaire
+t|Quelle méthode Socrate utilisait-il pour faire découvrir la vérité ?|La maïeutique|maieutique
+t|Quelle est la célèbre maxime de Socrate ?|« Connais-toi toi-même »|connais
+t|Quelle est la célèbre phrase de Descartes ?|« Je pense, donc je suis »|pense
+t|Comment appelle-t-on la méthode de recherche de la vérité par le dialogue ?|La dialectique|dialectique
+t|Comment appelle-t-on la doctrine qui fait de la matière la réalité fondamentale ?|Le matérialisme|materialisme
+t|Comment appelle-t-on la doctrine selon laquelle toute connaissance vient de l’expérience ?|L’empirisme|empirisme
+t|Comment appelle-t-on la doctrine qui fait de la raison la source de la connaissance ?|Le rationalisme|rationalisme
+t|Comment appelle-t-on la doctrine qui place les idées ou l’esprit avant la matière ?|L’idéalisme|idealisme
+d|Que signifie le mot « philosophie » ?|Amour de la sagesse|sagesse
+d|Qu’est-ce que la philosophie ?|La recherche rationnelle de la vérité et de la sagesse|
+d|Que signifie « maïeutique » ?|Faire accoucher les esprits de la vérité|
+d|Qu’est-ce que l’ironie socratique ?|Faire semblant d’ignorer pour amener l’autre à reconnaître ses erreurs|
+d|Qui sont les sophistes ?|Des maîtres de rhétorique qui enseignaient l’art de convaincre|
+d|Qu’est-ce que la dialectique ?|Une recherche de la vérité par le dialogue et la confrontation des idées|
+d|Qu’est-ce que la vérité ?|L’accord entre la pensée et la réalité|
+d|Qu’est-ce que la liberté ?|Le pouvoir d’agir selon sa volonté, dans le respect de la loi et d’autrui|
+d|Qu’est-ce que la conscience ?|La capacité de se connaître soi-même et de connaître le monde|
+d|Qu’est-ce que la morale ?|L’ensemble des règles qui distinguent le bien du mal|
+d|Qu’est-ce que l’éthique ?|La réflexion philosophique sur la morale|
+d|Qu’est-ce que la justice ?|Le respect des droits et l’équité envers chacun|
+d|Qu’est-ce que le bonheur selon Aristote ?|Le but ultime de la vie humaine|
+d|Qu’est-ce que le doute méthodique ?|Douter de tout pour atteindre une vérité certaine|
+d|Qu’est-ce que l’impératif catégorique ?|Agir selon une règle que l’on voudrait voir devenir universelle|
+d|Qu’est-ce que le matérialisme historique ?|La théorie de Marx qui explique l’histoire par les conditions économiques|`);
+addRaw(4,`s|Que signifie le sigle PIB ?|Produit intérieur brut|produit interieur brut
+s|Que signifie le sigle PNB ?|Produit national brut|produit national brut
+s|Que signifie le sigle OMC ?|Organisation mondiale du commerce|organisation mondiale du commerce
+s|Que signifie le sigle FMI ?|Fonds monétaire international|fonds monetaire international
+s|Que signifie le sigle TVA ?|Taxe sur la valeur ajoutée|taxe sur la valeur ajoutee
+s|Que signifie le sigle BRH ?|Banque de la République d’Haïti|banque de la republique
+s|Que signifie le sigle DGI ?|Direction générale des impôts|direction generale des impots
+m|Quelle est la monnaie officielle d’Haïti ?|La gourde|gourde
+m|Quelle est la monnaie officielle des États-Unis ?|Le dollar américain|dollar
+m|Quelle est la monnaie officielle de la zone euro ?|L’euro|euro
+m|Quelle est la monnaie officielle du Japon ?|Le yen|yen
+m|Quelle est la monnaie officielle du Royaume-Uni ?|La livre sterling|livre
+t|Quel phénomène désigne la hausse générale des prix ?|L’inflation|inflation
+t|Quel phénomène désigne la baisse générale des prix ?|La déflation|deflation
+t|Comment appelle-t-on un marché où un seul vendeur contrôle l’offre ?|Un monopole|monopole
+t|Comment appelle-t-on un marché où il n’y a qu’un seul acheteur ?|Un monopsone|monopsone
+t|Quelle institution émet la monnaie d’un pays ?|La banque centrale|banque centrale
+t|Quel secteur regroupe l’agriculture, la pêche et l’élevage ?|Le secteur primaire|primaire
+t|Quel secteur regroupe les industries ?|Le secteur secondaire|secondaire
+t|Quel secteur regroupe les services ?|Le secteur tertiaire|tertiaire
+t|Quelle loi explique la relation entre prix, offre et demande ?|La loi de l’offre et de la demande|offre
+d|Que se passe-t-il quand la demande augmente alors que l’offre reste stable ?|Les prix augmentent|
+d|Que se passe-t-il quand l’offre dépasse la demande ?|Les prix ont tendance à baisser|
+d|Que mesure le PIB ?|La valeur des biens et services produits dans un pays en une année|
+d|Quelle est la différence entre un bien et un service ?|Un bien est matériel, un service est immatériel|
+d|Qu’appelle-t-on épargne ?|La partie du revenu qui n’est pas dépensée|
+d|Quel est le rôle d’une banque commerciale ?|Recevoir les dépôts et accorder des prêts|
+d|Qu’est-ce qu’un taux d’intérêt ?|Le coût de l’emprunt ou la rémunération de l’épargne|
+d|Pourquoi paie-t-on des impôts ?|Pour financer les services publics|
+d|Qu’est-ce qu’un déficit budgétaire ?|Quand les dépenses sont supérieures aux recettes|
+d|Qu’est-ce qu’un excédent budgétaire ?|Quand les recettes sont supérieures aux dépenses|
+d|Que signifie exportation ?|Vente de biens ou de services à l’étranger|
+d|Que signifie importation ?|Achat de biens ou de services venant de l’étranger|
+d|Qu’est-ce que la balance commerciale ?|La différence entre les exportations et les importations|
+d|Qu’est-ce que le taux de change ?|La valeur d’une monnaie par rapport à une autre|
+d|Qu’est-ce que le chômage ?|La situation d’une personne sans emploi qui en cherche un|
+d|Qu’est-ce que la population active ?|Les personnes qui travaillent ou recherchent un emploi|
+d|Qu’est-ce que le pouvoir d’achat ?|La quantité de biens et services qu’un revenu permet d’acheter|
+d|Quel effet l’inflation a-t-elle sur le pouvoir d’achat ?|Elle le diminue|
+d|Qu’est-ce que la croissance économique ?|L’augmentation de la production de biens et services|
+d|Qu’est-ce qu’une récession ?|Une période de baisse de l’activité économique|
+d|Quels sont les facteurs de production ?|Le travail, le capital et les ressources naturelles|
+d|Qu’est-ce qu’un dividende ?|La part des bénéfices distribuée aux actionnaires|
+d|Qu’est-ce qu’une action ?|Une part du capital d’une entreprise|
+d|Qu’est-ce qu’une obligation ?|Un titre représentant un prêt à une entreprise ou à un État|
+d|Qu’est-ce que la Bourse ?|Le marché où s’échangent actions et titres financiers|
+d|Quel est le rôle du FMI ?|Aider les pays à garder leur stabilité financière et leur accorder des prêts|
+d|Quel est le rôle de la Banque mondiale ?|Financer des projets de développement|
+d|Quel est le rôle de l’OMC ?|Faciliter et réglementer le commerce international|
+d|Qu’est-ce que la mondialisation économique ?|L’intensification des échanges entre les pays|
+d|Qu’est-ce qu’une devise ?|Une monnaie étrangère|
+d|Qu’est-ce que la dette extérieure ?|La dette contractée auprès de créanciers étrangers|
+d|Qu’est-ce qu’une subvention ?|Une aide financière accordée par l’État|
+d|Qu’est-ce que le capitalisme ?|Un système fondé sur la propriété privée et la liberté d’entreprendre|
+d|Qu’est-ce que le socialisme ?|Un système où l’État joue un rôle important dans la production et la répartition|
+d|Qu’est-ce qu’une économie mixte ?|Une économie qui combine secteurs privé et public|
+d|Quelle différence entre croissance et développement économique ?|La croissance augmente la production, le développement améliore aussi les conditions de vie|
+d|Qu’est-ce qu’un bénéfice ?|Le gain réalisé après déduction des dépenses|
+d|Qu’est-ce que la productivité ?|La production par unité de travail ou de temps|
+d|Qu’est-ce que la dépréciation d’une monnaie ?|La baisse de sa valeur par rapport aux autres monnaies|`);
+addRaw(5,`r|Quelle roche provient du refroidissement et de la solidification du magma ?|Roche magmatique|magmatique
+r|Quelle roche se forme par accumulation et consolidation de sédiments ?|Roche sédimentaire|sedimentaire
+r|Quelle roche est transformée par la pression et la chaleur ?|Roche métamorphique|metamorphique
+r|Quelle roche contient surtout du quartz, du feldspath et du mica ?|Le granite|granite
+r|Quelle roche volcanique noire est très répandue ?|Le basalte|basalte
+r|Quelle roche résulte de la transformation du calcaire ?|Le marbre|marbre
+r|Quelle roche sédimentaire est faite surtout de carbonate de calcium ?|Le calcaire|calcaire
+s|Quelle science étudie les fossiles ?|La paléontologie|paleontologie
+s|Quelle science étudie les séismes ?|La sismologie|sismologie
+s|Quelle science étudie les volcans ?|La volcanologie|volcanologie
+s|Quelle science étudie les roches ?|La pétrologie|petrologie
+s|Quelle science étudie les minéraux ?|La minéralogie|mineralogie
+t|Comment appelle-t-on l’usure progressive des roches par l’eau, le vent ou la glace ?|L’érosion|erosion
+t|Comment appelle-t-on le magma qui atteint la surface ?|La lave|lave
+t|Comment appelle-t-on les restes d’êtres vivants conservés dans les roches ?|Les fossiles|fossile
+t|Comment appelle-t-on une énorme vague provoquée par un séisme sous-marin ?|Un tsunami|tsunami
+t|Comment appelle-t-on une réserve d’eau souterraine dans des roches perméables ?|Un aquifère|aquifere
+t|Comment appelle-t-on la couche solide la plus externe de la Terre ?|La lithosphère|lithosphere
+t|Comment appelle-t-on une cassure de la croûte terrestre avec déplacement ?|Une faille|faille
+t|Comment appelle-t-on une formation calcaire suspendue au plafond d’une grotte ?|Une stalactite|stalactite
+t|Comment appelle-t-on le point de la surface situé à la verticale du foyer d’un séisme ?|L’épicentre|epicentre
+t|Comment appelle-t-on la roche en fusion sous la surface terrestre ?|Le magma|magma
+t|Comment appelle-t-on une source d’eau chaude qui jaillit périodiquement ?|Un geyser|geyser
+t|Quel scientifique a proposé la dérive des continents ?|Alfred Wegener|wegener
+d|Qu’est-ce qu’un minéral ?|Une substance naturelle, solide, de composition chimique définie|
+d|Qu’est-ce qu’une strate ?|Une couche de roche déposée pendant une même période|
+d|Qu’est-ce que la sédimentation ?|Le dépôt de matériaux transportés par l’eau, le vent ou la glace|
+d|Qu’est-ce qu’un séisme ?|Une secousse brusque de la croûte terrestre|
+d|Qu’est-ce que l’hypocentre (ou foyer) ?|Le point où débute un séisme à l’intérieur de la Terre|
+d|Que sont les plaques tectoniques ?|De grands blocs rigides qui composent la lithosphère|
+d|Qu’est-ce que l’asthénosphère ?|La couche sous la lithosphère, aux roches partiellement fondues|
+d|Qu’est-ce qu’un glacier ?|Une immense masse de glace qui se déplace lentement|
+d|Qu’est-ce qu’une nappe phréatique ?|Une eau souterraine au-dessus d’une couche imperméable|
+d|Qu’est-ce que le volcanisme ?|L’ensemble des phénomènes liés à l’activité des volcans|
+d|Qu’est-ce qu’une éruption effusive ?|Une éruption à lave fluide qui s’écoule lentement|
+d|Qu’est-ce qu’une éruption explosive ?|Une éruption à violentes explosions de gaz, de cendres et de lave|
+d|Qu’est-ce qu’un volcan éteint ?|Un volcan sans activité depuis très longtemps, sans éruption prévue|
+d|Qu’est-ce qu’un volcan actif ?|Un volcan qui peut encore entrer en éruption|
+d|Qu’est-ce qu’un volcan dormant ?|Un volcan sans activité actuelle mais qui peut se réveiller|
+d|Que dit la dérive des continents ?|Les continents se déplacent à la surface de la Terre|
+d|Qu’est-ce que la tectonique des plaques ?|La théorie qui explique les mouvements des plaques de la lithosphère|
+d|Qu’est-ce que le manteau terrestre ?|La couche située entre la croûte et le noyau|
+d|Qu’est-ce que le noyau terrestre ?|La partie centrale de la Terre|
+d|Qu’est-ce qu’un plateau ?|Une vaste surface élevée et relativement plate|
+d|Qu’est-ce qu’une plaine ?|Une vaste étendue de terrain plat ou peu accidenté|
+d|Qu’est-ce qu’un canyon ?|Une profonde gorge creusée par un cours d’eau|
+d|Qu’est-ce qu’une dune ?|Une accumulation de sable formée par le vent|`);
+addRaw(4,`t|Comment appelle-t-on une personne qui crée une entreprise ?|Un entrepreneur|entrepreneur
+t|Comment appelle-t-on l’argent que l’État perçoit auprès des citoyens ?|Les impôts|impot
+t|Comment appelle-t-on l’ensemble des activités de production, de distribution et de consommation d’un pays ?|L’économie|economie
+t|Comment appelle-t-on la baisse de valeur d’une monnaie par rapport aux autres ?|La dépréciation|depreciation,devaluation
+t|Comment appelle-t-on une personne qui achète ou utilise des biens et des services ?|Un consommateur|consommateur
+t|Comment appelle-t-on une personne ou une entreprise qui fabrique des biens ou fournit des services ?|Un producteur|producteur
+t|Comment appelle-t-on un prélèvement obligatoire perçu par l’État ou une collectivité ?|Une taxe|taxe
+t|Comment appelle-t-on l’ensemble des travailleurs qui participent à la production ?|La main-d’œuvre|main
+t|Comment appelle-t-on la rémunération d’un travail ?|Le salaire|salaire
+t|Comment appelle-t-on l’ensemble des sommes empruntées par l’État ?|La dette publique|dette
+t|Comment appelle-t-on la rivalité entre entreprises pour attirer les clients ?|La concurrence|concurrence
+t|Comment appelle-t-on la quantité produite par unité de travail ?|La productivité|productivite
+d|Qu’est-ce que le revenu par habitant ?|Le revenu moyen d’une personne dans un pays|
+d|Qu’est-ce qu’une entreprise ?|Une organisation qui produit des biens ou des services|
+d|Qu’est-ce qu’un bien économique ?|Un objet ou un produit qui satisfait un besoin et a une valeur|
+d|Qu’est-ce qu’un service ?|Une activité fournie sans production d’un bien matériel|
+d|Qu’appelle-t-on consommation ?|L’utilisation de biens et de services pour satisfaire des besoins|
+d|Pourquoi les ménages épargnent-ils ?|Pour préparer l’avenir, faire face aux imprévus ou investir|
+d|Qu’est-ce qu’un prêt bancaire ?|Une somme prêtée par une banque, à rembourser avec intérêts|
+d|Qu’est-ce qu’un crédit ?|Une somme d’argent prêtée à rembourser plus tard|
+d|Qu’est-ce qu’un budget ?|Un document qui prévoit les recettes et les dépenses|
+d|Quel est le rôle principal de la banque centrale ?|Réguler la monnaie et la politique monétaire|
+d|Qu’est-ce que le salaire minimum ?|Le plus bas salaire légal autorisé|
+d|Qu’appelle-t-on le coût de la vie ?|L’ensemble des dépenses nécessaires pour vivre|
+d|Qu’est-ce que la pauvreté ?|L’insuffisance de ressources pour satisfaire les besoins essentiels|
+d|Qu’est-ce que la richesse nationale ?|L’ensemble des biens et services produits dans un pays|
+d|Qu’est-ce qu’un marché ?|Le lieu réel ou virtuel où se rencontrent l’offre et la demande|
+d|Qui fixe généralement les prix dans une économie de marché ?|L’offre et la demande|
+d|Pourquoi la concurrence est-elle importante ?|Elle favorise des prix compétitifs, la qualité et l’innovation|
+d|Qu’est-ce qu’une ressource naturelle ?|Une richesse fournie par la nature et exploitable par l’homme|
+d|Qu’est-ce que le capital ?|L’ensemble des biens et ressources financières utilisés pour produire|
+d|Qu’est-ce qu’un investissement ?|L’utilisation de ressources pour accroître la production ou obtenir un bénéfice futur|
+d|Pourquoi les entreprises investissent-elles ?|Pour augmenter leur production, améliorer leurs équipements ou accroître leurs bénéfices|
+d|Qu’est-ce qu’une perte ?|Quand les dépenses sont supérieures aux recettes|
+d|Qu’est-ce qu’une crise économique ?|Une forte baisse de l’activité économique|
+d|Pourquoi un État emprunte-t-il de l’argent ?|Pour financer ses dépenses quand ses recettes sont insuffisantes|
+d|Qu’est-ce qu’un marché financier ?|Un marché où s’échangent des capitaux et des titres financiers|
+d|Pourquoi une monnaie peut-elle perdre de sa valeur ?|À cause de l’inflation, d’une crise ou d’une baisse de confiance|
+d|Pourquoi une forte inflation est-elle dangereuse ?|Elle réduit le pouvoir d’achat et déstabilise l’économie|
+d|Qu’est-ce que le développement économique ?|L’amélioration durable de la production, du niveau de vie et du bien-être|
+d|Quel est l’objectif principal du commerce international ?|Échanger des biens et services entre les pays|
+d|Pourquoi les pays commercent-ils entre eux ?|Pour obtenir ce qu’ils ne produisent pas ou produisent moins efficacement|
+d|Pourquoi le taux de change est-il important ?|Il influence le commerce international et le prix des importations|
+d|Qui est considéré comme chômeur ?|Une personne sans emploi, disponible et à la recherche d’un travail|
+d|Quels sont les trois grands secteurs de l’économie ?|Primaire, secondaire et tertiaire|`);
+addRaw(5,`t|Comment appelle-t-on une ouverture de la croûte terrestre par laquelle s’échappent lave, gaz et cendres ?|Un volcan|volcan
+t|Comment appelle-t-on la couche liquide du noyau terrestre ?|Le noyau externe|externe
+t|Comment appelle-t-on la couche solide au centre de la Terre ?|Le noyau interne|interne
+t|Comment appelle-t-on une formation calcaire qui s’élève du sol d’une grotte ?|Une stalagmite|stalagmite
+t|Comment appelle-t-on la théorie qui explique les mouvements des plaques de la lithosphère ?|La tectonique des plaques|tectonique
+d|Qu’est-ce qu’une montagne ?|Une longue élévation naturelle du relief|
+d|Qu’est-ce qu’une vallée ?|Une dépression allongée entre deux reliefs|
+d|Qu’est-ce qu’une grotte ?|Une cavité naturelle creusée dans une roche|`);
+var st={cats:{0:1,1:1,2:1,3:1,4:1,5:1},type:"all",len:20,list:[],i:0,score:0,wrong:[],done:false};
+function $(i){return document.getElementById(i)}
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
+function pool(){return Q.filter(function(x){return st.cats[x.c]&&(x.g?(st.type!=="e"||x.k):(st.type==="all"||st.type===x.t))})}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function show(id){["home","quiz","end"].forEach(function(x){$(x).classList.toggle("hide",x!==id)});window.scrollTo(0,0)}
+function chips(){
+  $("cats").innerHTML="";CATS.forEach(function(n,i){var b=document.createElement("button");b.className="chip";b.textContent=n;b.setAttribute("aria-pressed",st.cats[i]?"true":"false");b.onclick=function(){st.cats[i]=st.cats[i]?0:1;chips()};$("cats").appendChild(b)});
+  $("types").innerHTML="";[["all","Tout"],["q","QCM"],["e","Réponse écrite"]].forEach(function(p){var b=document.createElement("button");b.className="chip";b.textContent=p[1];b.setAttribute("aria-pressed",st.type===p[0]?"true":"false");b.onclick=function(){st.type=p[0];chips()};$("types").appendChild(b)});
+  $("lens").innerHTML="";[[10,"10"],[20,"20"],[0,"Toutes"]].forEach(function(p){var b=document.createElement("button");b.className="chip";b.textContent=p[1];b.setAttribute("aria-pressed",st.len===p[0]?"true":"false");b.onclick=function(){st.len=p[0];chips()};$("lens").appendChild(b)});var n=pool().length;$("count").textContent=n+" question"+(n>1?"s":"")+" disponible"+(n>1?"s":"");$("go").disabled=n===0;
+}
+function start(list){st.list=shuf(list).slice(0,list===st.wrong||st.len<1?list.length:st.len);st.list.forEach(function(x){if(x.g)x.t=(st.type==="e"||(st.type==="all"&&x.k&&Math.random()<.5))?"e":"q"});st.i=0;st.score=0;st.wrong=[];show("quiz");ask()}
+function ask(){
+  var q=st.list[st.i];st.done=false;
+  $("pb").style.width=(st.i/st.list.length*100)+"%";
+  $("pn").textContent="Question "+(st.i+1)+" sur "+st.list.length;
+  $("qc").textContent=CATS[q.c];$("qt").textContent=q.q;$("fb").innerHTML="";$("next").classList.add("hide");
+  var box=$("qa");box.innerHTML="";
+  if(q.g&&q.t==="q"){var ds=shuf(Q.filter(function(x){return x.g===q.g&&x.c===q.c&&x.r!==q.r}).map(function(x){return x.r}));ds=ds.filter(function(v,i){return ds.indexOf(v)===i}).slice(0,3);q.o=shuf(ds.concat([q.r]));q.a=q.o.indexOf(q.r)}
+  if(q.t==="q"){
+    q.ord=shuf(q.o.map(function(_,k){return k}));
+    q.ord.forEach(function(k){var b=document.createElement("button");b.className="opt";b.textContent=q.o[k];b.onclick=function(){answer(k===q.a,q,b)};box.appendChild(b)});
+  }else{
+    var inp=document.createElement("input");inp.type="text";inp.id="inp";inp.placeholder="Écris ta réponse…";inp.autocomplete="off";
+    var b=document.createElement("button");b.className="btn";b.textContent="Valider";
+    function sub(){if(!inp.value.trim())return;var n=norm(inp.value);answer((q.g?q.k:q.a).some(function(k){return n.indexOf(k)>-1}),q,null)}
+    b.onclick=sub;inp.onkeydown=function(e){if(e.key==="Enter")sub()};
+    box.appendChild(inp);box.appendChild(b);inp.focus();
+  }
+}
+function answer(ok,q,btn){
+  if(st.done)return;st.done=true;
+  if(ok)st.score++;else st.wrong.push(q);
+  if(q.t==="q"){
+    var bs=$("qa").children;
+    for(var j=0;j<bs.length;j++){bs[j].disabled=true;if(q.ord[j]===q.a)bs[j].classList.add("ok")}
+    if(!ok&&btn)btn.classList.add("ko");
+  }else{$("inp").disabled=true;$("qa").lastChild.disabled=true}
+  var good=q.t==="q"?q.o[q.a]:q.r;
+  var h='<div class="fb '+(ok?"ok":"ko")+'"><strong>'+(ok?"Bonne réponse !":"Pas tout à fait.")+"</strong>";
+  if(!ok)h+="<br>Réponse attendue : <strong>"+good+"</strong>";
+  if(q.e)h+="<br>"+q.e;if(q.s)h+='<br><span class="mu">Source : '+q.s+"</span>";
+  $("fb").innerHTML=h+"</div>";
+  $("next").textContent=st.i+1<st.list.length?"Suivant":"Voir mon score";$("next").classList.remove("hide");
+}
+$("next").onclick=function(){st.i++;if(st.i<st.list.length)ask();else finish()};
+function finish(){
+  show("end");var n=st.list.length,p=st.score/n;
+  $("sc").textContent=st.score+" / "+n;
+  $("msg").textContent=p>=.8?"Excellent travail !":p>=.5?"Bien, continue à réviser.":"Courage, relis les explications et recommence.";
+  $("redo").classList.toggle("hide",st.wrong.length===0);
+}
+$("redo").onclick=function(){start(st.wrong)};
+$("home2").onclick=function(){show("home");chips()};
+$("go").onclick=function(){start(pool())};
+chips();
+</script>
+</body>
+</html>
