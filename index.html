@@ -35,7 +35,7 @@ input[type=text]{width:100%;padding:12px;border:1px solid var(--bd);border-radiu
 <main>
 <div id="home">
   <h1>Quiz de révision</h1>
-  <p class="mu">Actualités, culture générale, philosophie, économie, géologie · S1 à S4</p>
+  <p class="mu">Actualités, culture générale, philosophie, économie, géologie, biologie · S1 à S4</p>
   <span class="badge">Mis à jour le 14 décembre 2026</span>
   <div class="card">
     <h2>1. Choisis tes thèmes</h2>
@@ -324,7 +324,62 @@ t|Comment appelle-t-on la théorie qui explique les mouvements des plaques de la
 d|Qu’est-ce qu’une montagne ?|Une longue élévation naturelle du relief|
 d|Qu’est-ce qu’une vallée ?|Une dépression allongée entre deux reliefs|
 d|Qu’est-ce qu’une grotte ?|Une cavité naturelle creusée dans une roche|`);
-var st={cats:{0:1,1:1,2:1,3:1,4:1,5:1},type:"all",len:20,list:[],i:0,score:0,wrong:[],done:false};
+addRaw(6,`b|Quelle est la principale source d’énergie utilisée par l’organisme ?|Les glucides|glucides
+b|Quels nutriments constituent une importante réserve énergétique ?|Les lipides|lipides
+b|Quels nutriments sont essentiels à la croissance et à la réparation des tissus ?|Les protéines|proteines
+b|Quelle est la principale fonction de l’eau dans l’organisme ?|Transporter les substances et réguler la température|eau
+b|Comment appelle-t-on les substances nécessaires au fonctionnement et au développement de l’organisme ?|Les nutriments|nutriments
+b|Quels sont les deux grands types de vitamines ?|Les vitamines hydrosolubles et liposolubles|hydrosolubles,liposolubles
+b|Quelles vitamines sont liposolubles ?|A, D, E et K|vitamines a,d,e,k
+b|Quelles vitamines sont hydrosolubles ?|Les vitamines B et C|vitamines b,c
+b|Quelle vitamine favorise l’absorption du calcium ?|La vitamine D|vitamine d
+b|Quelle vitamine intervient dans la coagulation du sang ?|La vitamine K|vitamine k
+b|Quelle vitamine est nécessaire à la vision ?|La vitamine A|vitamine a
+b|Quelle vitamine favorise la cicatrisation et contribue aux défenses immunitaires ?|La vitamine C|vitamine c
+b|Quelle vitamine est principalement produite par la peau sous l’action du soleil ?|La vitamine D|vitamine d
+b|Quelle maladie est provoquée par une carence sévère en vitamine C ?|Le scorbut|scorbut
+b|Quelle maladie est provoquée par une carence en vitamine B1 ?|Le béribéri|beriberi
+b|Quelle maladie peut être provoquée par une carence en vitamine D chez l’enfant ?|Le rachitisme|rachitisme
+b|Quelle maladie peut être provoquée par une carence en vitamine B3 ?|La pellagre|pellagre
+b|Comment appelle-t-on une insuffisance d’apport en vitamines ?|L’hypovitaminose|hypovitaminose
+b|Comment appelle-t-on un excès de vitamines dans l’organisme ?|L’hypervitaminose|hypervitaminose
+b|Comment appelle-t-on une absence presque totale d’une vitamine dans l’organisme ?|L’avitaminose|avitaminose
+b|Quel nutriment est principalement utilisé pour construire et réparer les muscles ?|Les protéines|proteines
+b|Quel minéral est indispensable à la formation des os et des dents ?|Le calcium|calcium
+b|Quel minéral entre dans la composition de l’hémoglobine ?|Le fer|fer
+b|Quelle carence minérale peut provoquer une anémie ?|La carence en fer|fer
+b|Quel organe produit la bile nécessaire à la digestion des lipides ?|Le foie|foie
+b|Dans quel organe commence principalement la digestion de l’amidon ?|La bouche|bouche
+b|Quel organe absorbe la majorité des nutriments issus de la digestion ?|L’intestin grêle|intestin grele
+b|Quel organe absorbe principalement l’eau restante des aliments digérés ?|Le gros intestin|gros intestin
+b|Comment appelle-t-on l’ensemble des transformations des aliments en nutriments ?|La digestion|digestion
+b|Comment appelle-t-on l’ensemble des réactions chimiques qui se déroulent dans l’organisme ?|Le métabolisme|metabolisme
+b|Quel est le rôle principal des fibres alimentaires ?|Favoriser le transit intestinal|fibres,transit
+b|Quelle maladie est caractérisée par une concentration excessive de glucose dans le sang ?|Le diabète|diabete
+b|Quel organe produit l’insuline ?|Le pancréas|pancreas
+b|Quelle hormone permet de diminuer la glycémie ?|L’insuline|insuline
+b|Comment appelle-t-on le taux de glucose dans le sang ?|La glycémie|glycemie
+b|Quel est le rôle principal des globules rouges ?|Transporter l’oxygène|oxygene
+b|Quelle protéine des globules rouges transporte l’oxygène ?|L’hémoglobine|hemoglobine
+b|Quel est le rôle principal des globules blancs ?|Défendre l’organisme contre les infections|defense,infections
+b|Quel est le rôle des plaquettes sanguines ?|Participer à la coagulation du sang|coagulation
+b|Quel organe assure la filtration du sang et la production de l’urine ?|Le rein|rein
+b|Comment appelle-t-on l’équilibre du milieu intérieur de l’organisme ?|L’homéostasie|homeostasie
+b|Quel organe joue un rôle majeur dans la régulation de la température corporelle ?|L’hypothalamus|hypothalamus
+b|Quelle est la température corporelle moyenne normale chez l’être humain ?|Environ 37 degrés Celsius|37
+b|Comment appelle-t-on la perte excessive d’eau par l’organisme ?|La déshydratation|deshydratation
+b|Quel système assure la coordination rapide des activités de l’organisme ?|Le système nerveux|systeme nerveux
+b|Quel système assure la défense de l’organisme contre les agents pathogènes ?|Le système immunitaire|systeme immunitaire
+b|Quel est le rôle principal des poumons ?|Assurer les échanges gazeux|echanges gazeux
+b|Quel gaz l’organisme absorbe-t-il principalement pendant la respiration ?|Le dioxygène|dioxygene
+b|Quel gaz est rejeté principalement lors de l’expiration ?|Le dioxyde de carbone|dioxyde de carbone
+b|Quel est le rôle principal du cœur ?|Pomper le sang dans l’organisme|pomper le sang
+b|Comment appelle-t-on une alimentation qui apporte tous les nutriments nécessaires en quantités adaptées ?|Une alimentation équilibrée|alimentation equilibree
+b|Quelles sont les trois grandes familles de nutriments énergétiques ?|Les glucides, les lipides et les protéines|glucides,lipides,proteines
+b|Quel trouble nutritionnel est provoqué par un apport énergétique insuffisant et prolongé ?|La sous-nutrition|sous nutrition
+b|Comment appelle-t-on un état résultant d’un excès ou d’un déséquilibre alimentaire ?|La malnutrition|malnutrition
+b|Quel nutriment est la principale source d’énergie immédiate de l’organisme ?|Les glucides|glucides`);
+var st={cats:{0:1,1:1,2:1,3:1,4:1,5:1,6:1},type:"all",len:20,list:[],i:0,score:0,wrong:[],done:false};
 function $(i){return document.getElementById(i)}
 function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
 function pool(){return Q.filter(function(x){return st.cats[x.c]&&(x.g?(st.type!=="e"||x.k):(st.type==="all"||st.type===x.t))})}
