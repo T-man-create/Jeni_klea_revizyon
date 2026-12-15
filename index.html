@@ -71,8 +71,7 @@ input[type=text]{width:100%;padding:12px;border:1px solid var(--bd);border-radiu
   </div>
 </div>
 </main>
-<script>
-var CATS=["Actualité d’Haïti","Actualité internationale","Culture générale","Philosophie","Économie","Géologie"];
+var CATS=["Actualité d’Haïti","Actualité internationale","Culture générale","Philosophie","Économie","Géologie","Biologie"];
 // t: q = QCM, e = écrit. a: index (QCM) ou mots acceptés sans accents (écrit)
 var Q=[
 {c:0,t:"q",q:"Depuis quelle année Haïti n’a-t-il plus organisé d’élections nationales ?",o:["2010","2016","2021","2024"],a:1,e:"Les derniers parlementaires élus l’ont été en 2016 ; le président Jovenel Moïse a été assassiné en 2021 sans être remplacé par un élu.",s:"Note de conjoncture électorale, 2 déc. 2026"},
@@ -324,7 +323,26 @@ t|Comment appelle-t-on la théorie qui explique les mouvements des plaques de la
 d|Qu’est-ce qu’une montagne ?|Une longue élévation naturelle du relief|
 d|Qu’est-ce qu’une vallée ?|Une dépression allongée entre deux reliefs|
 d|Qu’est-ce qu’une grotte ?|Une cavité naturelle creusée dans une roche|`);
-var st={cats:{0:1,1:1,2:1,3:1,4:1,5:1},type:"all",len:20,list:[],i:0,score:0,wrong:[],done:false};
+addRaw(6,`n|Qu'est-ce que l'alimentation ?|L'introduction de substances dans l'organisme pour satisfaire ses besoins|introduction
+n|Qu'est-ce que la nutrition ?|L'ensemble des fonctions permettant à l'organisme d'utiliser les aliments et les nutriments|ensemble
+n|Quelles sont les principales fonctions physiologiques liées à la nutrition ?|La digestion, la respiration, la circulation, l'excrétion et le métabolisme|digestion
+n|Quel est le rôle principal des aliments dans l'organisme ?|Fournir les substances nécessaires à la croissance, à l'entretien et à la production d'énergie|croissance
+n|Quels sont les aliments appelés réparateurs ou bâtisseurs ?|Les aliments riches en protéines|proteines
+n|À quels groupes appartiennent principalement les aliments réparateurs ou bâtisseurs ?|Aux groupes 1 et 2|groupes
+n|Quels sont les principaux nutriments énergétiques ?|Les glucides et les lipides|glucides
+n|À quels groupes appartiennent les principaux aliments énergétiques ?|Aux groupes 3 et 4|groupes
+n|Quel est le rôle des aliments fonctionnels, régulateurs ou protecteurs ?|Favoriser le fonctionnement des organes et faciliter la digestion|fonctionnement
+n|Quels nutriments retrouve-t-on principalement dans les aliments du groupe 5 ?|Les vitamines et les oligoéléments|vitamines
+n|Quel est le rôle principal de l'eau dans l'organisme selon le cours ?|Permettre l'élimination des déchets solubles par l'urine et la sueur|elimination
+n|Comment définit-on les vitamines dans le cours ?|Des nutriments organiques indispensables en petite quantité au maintien de l'homéostasie|nutriments
+n|Quel scientifique a découvert en 1887 qu'une substance présente dans l'enveloppe du riz pouvait guérir le béribéri ?|Christiaan Eijkman|eijkman
+n|Quelle maladie était associée à une alimentation presque exclusivement composée de riz blanc ?|Le béribéri|beriberi
+n|Quel scientifique a inventé le mot « vitamine » en 1912 ?|Kazimierz Funk|funk
+n|Pourquoi les vitamines sont-elles indispensables aux réactions enzymatiques ?|Elles participent au bon fonctionnement des réactions enzymatiques|enzymatiques
+n|Comment appelle-t-on une maladie provoquée par une insuffisance de vitamines dans l'organisme ?|Une hypovitaminose|hypovitaminose
+n|Comment appelle-t-on un excès de vitamines dans l'organisme ?|Une hypervitaminose|hypervitaminose
+n|Qu'est-ce que l'homéostasie ?|Le maintien de l'équilibre intérieur de l'organisme|equilibre`);
+var st={cats:{0:1,1:1,2:1,3:1,4:1,5:1,6:1},type:"all",len:20,list:[],i:0,score:0,wrong:[],done:false};
 function $(i){return document.getElementById(i)}
 function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
 function pool(){return Q.filter(function(x){return st.cats[x.c]&&(x.g?(st.type!=="e"||x.k):(st.type==="all"||st.type===x.t))})}
