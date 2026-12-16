@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Quiz de révision – Actualités &amp; culture générale</title>
+<title>Quiz de révision – Collège Évangélique Baptiste de Belladère</title>
 <meta name="claude:search" content="Quiz de révision en français pour élèves de S1 à S4 préparant un concours. Mélange de QCM et de questions à réponse écrite sur l’actualité d’Haïti, l’actualité internationale, la culture générale, la philosophie, l’économie et la géologie, avec correction, explications et score final.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -29,14 +29,16 @@ input[type=text]{width:100%;padding:12px;border:1px solid var(--bd);border-radiu
 .cat{font-size:.8rem;font-weight:700;color:var(--ac);text-transform:uppercase;letter-spacing:.04em}
 .big{font-size:2.6rem;font-weight:800;margin:.1em 0}
 .hide{display:none}
+.school{text-align:center;background:var(--ac);color:var(--acx);border-radius:14px;padding:18px 14px;margin-bottom:12px}.school .crest{font-size:1.6rem;line-height:1}.school .sn{font-size:1.25rem;font-weight:800;line-height:1.25;margin-top:4px}.school .motto{margin-top:8px;letter-spacing:.12em;text-transform:uppercase;font-size:.82rem;font-weight:600;opacity:.92}
 </style>
 </head>
 <body>
 <main>
 <div id="home">
+  <header class="school"><div class="crest">✝</div><div class="sn">Collège Évangélique Baptiste de Belladère</div><div class="motto">Dieu – Prochain – Patrie</div></header>
   <h1>Quiz de révision</h1>
-  <p class="mu">Actualités, culture générale, philosophie, économie, géologie, biologie · S1 à S4</p>
-  <span class="badge">Mis à jour le 14 décembre 2026</span>
+  <p class="mu">Actualités, culture générale, philosophie, économie, géologie, biologie, histoire · S1 à S4</p>
+  <span class="badge">Mis à jour le 15 décembre 2026</span>
   <div class="card">
     <h2>1. Choisis tes thèmes</h2>
     <div class="row" id="cats"></div>
@@ -72,12 +74,29 @@ input[type=text]{width:100%;padding:12px;border:1px solid var(--bd);border-radiu
 </div>
 </main>
 <script>
-var CATS=["Actualité d’Haïti","Actualité internationale","Culture générale","Philosophie","Économie","Géologie"];
+var CATS=["Actualité d’Haïti","Actualité internationale","Culture générale","Philosophie","Économie","Géologie","Biologie","Histoire"];
 // t: q = QCM, e = écrit. a: index (QCM) ou mots acceptés sans accents (écrit)
 var Q=[
+{c:1,t:"q",q:"Qui est devenu Premier ministre d’Israël le 10 décembre 2026 ?",o:["Gadi Eisenkot","Benjamin Netanyahu","Naftali Bennett","Yaïr Lapid"],a:0,e:"L’ancien chef d’état-major Gadi Eisenkot, 66 ans, est le 15e Premier ministre d’Israël, à la tête du 38e gouvernement, après un vote de confiance de la Knesset. Il succède à Benjamin Netanyahu, au pouvoir depuis très longtemps.",s:"Times of Israel / AFP, 10 déc. 2026"},
+{c:1,t:"e",q:"Comment s’appelle le Parlement israélien, qui a voté la confiance au nouveau gouvernement ?",a:["knesset"],r:"La Knesset",e:"Un gouvernement doit obtenir la confiance d’au moins 61 des 120 députés de la Knesset.",s:"Le Nouvelliste / AFP, 10 déc. 2026"},
+{c:1,t:"q",q:"Entre quels deux espaces maritimes se trouve le détroit d’Ormuz ?",o:["Golfe Persique et golfe d’Oman","Mer Rouge et golfe d’Aden","Mer Noire et Méditerranée","Mer Caspienne et mer d’Aral"],a:0,e:"Avant la guerre, environ un cinquième des hydrocarbures mondiaux passait par ce détroit.",s:"AFP / Le Matin, 20 sept. 2026"},
+{c:1,t:"q",q:"Depuis quand les États-Unis et Israël sont-ils en guerre contre l’Iran ?",o:["Fin février 2026","Juin 2025","Janvier 2024","Octobre 2026"],a:0,e:"Depuis, l’Iran revendique le contrôle du détroit d’Ormuz et vise les navires qui y passent sans autorisation. Les négociations entre Washington et Téhéran restent difficiles.",s:"La DH, 13 déc. 2026"},
+{c:1,t:"e",q:"Dans quel détroit cinq pétroliers ont-ils heurté des mines en décembre 2026 ?",a:["ormuz","hormuz"],r:"Le détroit d’Ormuz",e:"Ormuz est au cœur de la guerre entre l’Iran et les États-Unis.",s:"La DH, 13 déc. 2026"},
+{c:1,t:"q",q:"Que demandent l’UE, l’OTAN, le Royaume-Uni et l’Ukraine à la Russie en décembre 2026 ?",o:["S’engager sans tarder dans des négociations de paix","Quitter le Conseil de sécurité","Rejoindre l’OTAN","Fermer ses ports"],a:0,e:"Moscou se dit favorable aux négociations mais refuse jusqu’ici un cessez-le-feu. Le 8 décembre, la Russie a aussi exclu des pourparlers avec les États-Unis et l’Ukraine d’ici la fin de l’année.",s:"La Libre, 4 déc. 2026"},
+{c:1,t:"e",q:"Quel est le nom du président ukrainien, qui veut que l’Europe participe aux négociations de paix ?",a:["zelensk","zelenski","zelenskyy"],r:"Volodymyr Zelensky",e:"Il l’a redemandé le 23 novembre 2026.",s:"La Libre, 23 nov. 2026"},
+{c:1,t:"e",q:"Quel est le nom du président russe ?",a:["poutine","putin"],r:"Vladimir Poutine",e:"La guerre d’agression contre l’Ukraine a débuté en février 2022.",s:""},
+{c:1,t:"q",q:"Quel jour est mort Raoni Metuktire, grand défenseur de la forêt amazonienne ?",o:["12 décembre 2026","14 décembre 2026","19 novembre 2026","22 décembre 2026"],a:1,e:"Raoni est mort le lundi 14 décembre 2026, à 94 ans, à Peixoto de Azevedo (Mato Grosso, Brésil). Le président Lula a décrété trois jours de deuil national.",s:"AFP / Seneweb, 14-15 déc. 2026"},
+{c:1,t:"e",q:"De quel peuple autochtone du Brésil Raoni était-il le chef ?",a:["kayapo","kaiapo"],r:"Les Kayapo (ou Kaïapo)",e:"Il a fait connaître la cause de l’Amazonie et des peuples autochtones dans le monde entier pendant plus de 50 ans.",s:"AFP, 14 déc. 2026"},
+{c:1,t:"e",q:"Quel président brésilien a décrété trois jours de deuil national après la mort de Raoni ? (nom ou prénom)",a:["lula","silva"],r:"Luiz Inácio Lula da Silva",e:"Lula avait rendu visite à Raoni le 19 novembre 2026.",s:"Seneweb, 15 déc. 2026"},
+{c:1,t:"q",q:"Chico Mendes, défenseur de l’Amazonie et syndicaliste des récolteurs de caoutchouc, a été assassiné le :",o:["22 décembre 1988","12 février 2005","14 décembre 2026","5 juin 2022"],a:0,e:"Chico Mendes a été tué le 22 décembre 1988 à Xapuri (État d’Acre). À ne pas confondre avec Dorothy Stang (12 février 2005) et Dom Phillips et Bruno Pereira (juin 2022).",s:""},
+{c:0,t:"q",q:"Quelle est la NOUVELLE date du premier tour de la présidentielle et des législatives, selon le calendrier mis à jour du CEP ?",o:["13 décembre 2026","18 juillet 2027","4 octobre 2027","30 août 2026"],a:1,e:"Le 28 octobre 2026, le CEP a reporté le premier tour au 18 juillet 2027, à cause de l’insécurité. Le premier tour devait d’abord avoir lieu le 13 décembre 2026.",s:"Le Nouvelliste, 28 oct. 2026"},
+{c:0,t:"q",q:"Quand le second tour est-il prévu dans le nouveau calendrier ?",o:["21 février 2027","4 octobre 2027","18 juillet 2027","6 décembre 2026"],a:1,e:"Le second tour est fixé au 4 octobre 2027. Le nom de tous les nouveaux élus doit être connu le 23 octobre 2027.",s:"Le Nouvelliste, 28 oct. 2026"},
+{c:0,t:"q",q:"Jusqu’à quelle date le CEP a-t-il prorogé le dépôt des pièces des candidats (président, sénateurs, députés) ?",o:["2 octobre 2026","10 décembre 2026","18 janvier 2027","13 décembre 2026"],a:1,e:"Après cette prorogation, le CEP a réaménagé certaines échéances. La liste préliminaire des candidats est prévue le 26 décembre 2026.",s:"HaitiLibre, 2 déc. 2026"},
+{c:0,t:"q",q:"Qu’est-ce qui doit être soumis à la population en même temps que le premier tour ?",o:["Un recensement","La ratification d’amendements à la Constitution","Un changement de drapeau","L’élection des juges"],a:1,e:"Des amendements constitutionnels limités doivent être ratifiés par référendum lors du premier tour.",s:"Note de conjoncture, 2 déc. 2026"},
+{c:1,t:"q",q:"Bola Tinubu, invité au G20 de Miami, est le président de quel pays ?",o:["Nigeria","Ghana","Kenya","Sénégal"],a:0,e:"Le Nigeria est la première puissance économique d’Afrique de l’Ouest. Le G20 de Miami est le 21e sommet des dirigeants.",s:"Afrik.com, 14 déc. 2026"},
 {c:0,t:"q",q:"Depuis quelle année Haïti n’a-t-il plus organisé d’élections nationales ?",o:["2010","2016","2021","2024"],a:1,e:"Les derniers parlementaires élus l’ont été en 2016 ; le président Jovenel Moïse a été assassiné en 2021 sans être remplacé par un élu.",s:"Note de conjoncture électorale, 2 déc. 2026"},
 {c:0,t:"e",q:"Que signifie le sigle CEP ?",a:["conseil electoral provisoire"],r:"Conseil électoral provisoire",e:"Le CEP est l’institution chargée d’organiser les élections en Haïti.",s:"CEP, déc. 2026"},
-{c:0,t:"q",q:"Quelle date avait été fixée pour le premier tour de la présidentielle et des législatives ?",o:["30 août 2026","13 décembre 2026","7 février 2026","21 février 2027"],a:1,e:"Le CEP avait proposé le 13 décembre 2026 (second tour le 21 février 2027). Le 6 octobre 2026, le report des premières étapes a été annoncé. Suis les communiqués du CEP pour le nouveau calendrier.",s:"Le Nouvelliste, 6 oct. 2026"},
+{c:0,t:"q",q:"Quelle date avait été fixée pour le premier tour de la présidentielle et des législatives ?",o:["30 août 2026","13 décembre 2026","7 février 2026","21 février 2027"],a:1,e:"Le CEP avait fixé le 13 décembre 2026 (second tour le 21 février 2027), mais ce calendrier a été reporté : le premier tour est maintenant prévu le 18 juillet 2027.",s:"Le Nouvelliste, 28 oct. 2026"},
 {c:0,t:"e",q:"Quel président haïtien a été assassiné en juillet 2021 ? (nom ou prénom)",a:["jovenel","moise"],r:"Jovenel Moïse",e:"Depuis son assassinat, le pays vit une succession d’arrangements politiques de transition.",s:"Note de conjoncture, déc. 2026"},
 {c:0,t:"e",q:"Que signifie le sigle CPT ?",a:["conseil presidentiel de transition"],r:"Conseil présidentiel de transition",e:"Son mandat devait prendre fin le 7 février 2026.",s:"IDEA / Note de conjoncture"},
 {c:0,t:"q",q:"Quelle est la mission principale de la FRG, dont l’ONU veut accélérer le déploiement ?",o:["Organiser les élections","Lutter contre les gangs armés","Distribuer l’aide alimentaire","Reconstruire les routes"],a:1,e:"FRG = Force de répression des gangs, appuyée par l’ONU pour soutenir la Police nationale d’Haïti.",s:"HaitiLibre, 25 sept. 2026"},
@@ -127,7 +146,7 @@ p|Qui a écrit Critique de la raison pure et formulé l’impératif catégoriqu
 p|Qui a écrit Le Prince ?|Nicolas Machiavel|machiavel
 p|Qui est le père de l’empirisme ?|John Locke|locke
 p|Qui est le père du positivisme et de la sociologie ?|Auguste Comte|comte
-p|Qui est le père du marxisme, auteur du Capital ?|Karl Marx|marx
+p|Qui est le père du marxisme, auteur du Capital ?|Karl Marx|
 p|Qui a écrit Ainsi parlait Zarathoustra et dit « Dieu est mort » ?|Friedrich Nietzsche|nietzsche
 p|Qui est le fondateur de l’existentialisme, auteur de L’Être et le Néant ?|Jean-Paul Sartre|sartre
 p|Qui a dit « L’existence précède l’essence » ?|Jean-Paul Sartre|sartre
@@ -173,7 +192,7 @@ s|Que signifie le sigle BRH ?|Banque de la République d’Haïti|banque de la r
 s|Que signifie le sigle DGI ?|Direction générale des impôts|direction generale des impots
 m|Quelle est la monnaie officielle d’Haïti ?|La gourde|gourde
 m|Quelle est la monnaie officielle des États-Unis ?|Le dollar américain|dollar
-m|Quelle est la monnaie officielle de la zone euro ?|L’euro|euro
+m|Quelle est la monnaie officielle de la zone euro ?|L’euro|
 m|Quelle est la monnaie officielle du Japon ?|Le yen|yen
 m|Quelle est la monnaie officielle du Royaume-Uni ?|La livre sterling|livre
 t|Quel phénomène désigne la hausse générale des prix ?|L’inflation|inflation
@@ -184,7 +203,7 @@ t|Quelle institution émet la monnaie d’un pays ?|La banque centrale|banque ce
 t|Quel secteur regroupe l’agriculture, la pêche et l’élevage ?|Le secteur primaire|primaire
 t|Quel secteur regroupe les industries ?|Le secteur secondaire|secondaire
 t|Quel secteur regroupe les services ?|Le secteur tertiaire|tertiaire
-t|Quelle loi explique la relation entre prix, offre et demande ?|La loi de l’offre et de la demande|offre
+t|Quelle loi explique la relation entre prix, offre et demande ?|La loi de l’offre et de la demande|
 d|Que se passe-t-il quand la demande augmente alors que l’offre reste stable ?|Les prix augmentent|
 d|Que se passe-t-il quand l’offre dépasse la demande ?|Les prix ont tendance à baisser|
 d|Que mesure le PIB ?|La valeur des biens et services produits dans un pays en une année|
@@ -327,11 +346,11 @@ d|Qu’est-ce qu’une grotte ?|Une cavité naturelle creusée dans une roche|`)
 addRaw(6,`b|Quelle est la principale source d’énergie utilisée par l’organisme ?|Les glucides|glucides
 b|Quels nutriments constituent une importante réserve énergétique ?|Les lipides|lipides
 b|Quels nutriments sont essentiels à la croissance et à la réparation des tissus ?|Les protéines|proteines
-b|Quelle est la principale fonction de l’eau dans l’organisme ?|Transporter les substances et réguler la température|eau
+b|Quelle est la principale fonction de l’eau dans l’organisme ?|Transporter les substances et réguler la température|transport,temperature
 b|Comment appelle-t-on les substances nécessaires au fonctionnement et au développement de l’organisme ?|Les nutriments|nutriments
 b|Quels sont les deux grands types de vitamines ?|Les vitamines hydrosolubles et liposolubles|hydrosolubles,liposolubles
-b|Quelles vitamines sont liposolubles ?|A, D, E et K|vitamines a,d,e,k
-b|Quelles vitamines sont hydrosolubles ?|Les vitamines B et C|vitamines b,c
+b|Quelles vitamines sont liposolubles ?|A, D, E et K|
+b|Quelles vitamines sont hydrosolubles ?|Les vitamines B et C|
 b|Quelle vitamine favorise l’absorption du calcium ?|La vitamine D|vitamine d
 b|Quelle vitamine intervient dans la coagulation du sang ?|La vitamine K|vitamine k
 b|Quelle vitamine est nécessaire à la vision ?|La vitamine A|vitamine a
@@ -354,14 +373,14 @@ b|Quel organe absorbe la majorité des nutriments issus de la digestion ?|L’in
 b|Quel organe absorbe principalement l’eau restante des aliments digérés ?|Le gros intestin|gros intestin
 b|Comment appelle-t-on l’ensemble des transformations des aliments en nutriments ?|La digestion|digestion
 b|Comment appelle-t-on l’ensemble des réactions chimiques qui se déroulent dans l’organisme ?|Le métabolisme|metabolisme
-b|Quel est le rôle principal des fibres alimentaires ?|Favoriser le transit intestinal|fibres,transit
+b|Quel est le rôle principal des fibres alimentaires ?|Favoriser le transit intestinal|transit
 b|Quelle maladie est caractérisée par une concentration excessive de glucose dans le sang ?|Le diabète|diabete
 b|Quel organe produit l’insuline ?|Le pancréas|pancreas
 b|Quelle hormone permet de diminuer la glycémie ?|L’insuline|insuline
 b|Comment appelle-t-on le taux de glucose dans le sang ?|La glycémie|glycemie
 b|Quel est le rôle principal des globules rouges ?|Transporter l’oxygène|oxygene
 b|Quelle protéine des globules rouges transporte l’oxygène ?|L’hémoglobine|hemoglobine
-b|Quel est le rôle principal des globules blancs ?|Défendre l’organisme contre les infections|defense,infections
+b|Quel est le rôle principal des globules blancs ?|Défendre l’organisme contre les infections|defen,infection
 b|Quel est le rôle des plaquettes sanguines ?|Participer à la coagulation du sang|coagulation
 b|Quel organe assure la filtration du sang et la production de l’urine ?|Le rein|rein
 b|Comment appelle-t-on l’équilibre du milieu intérieur de l’organisme ?|L’homéostasie|homeostasie
@@ -373,13 +392,315 @@ b|Quel système assure la défense de l’organisme contre les agents pathogène
 b|Quel est le rôle principal des poumons ?|Assurer les échanges gazeux|echanges gazeux
 b|Quel gaz l’organisme absorbe-t-il principalement pendant la respiration ?|Le dioxygène|dioxygene
 b|Quel gaz est rejeté principalement lors de l’expiration ?|Le dioxyde de carbone|dioxyde de carbone
-b|Quel est le rôle principal du cœur ?|Pomper le sang dans l’organisme|pomper le sang
+b|Quel est le rôle principal du cœur ?|Pomper le sang dans l’organisme|pomp
 b|Comment appelle-t-on une alimentation qui apporte tous les nutriments nécessaires en quantités adaptées ?|Une alimentation équilibrée|alimentation equilibree
-b|Quelles sont les trois grandes familles de nutriments énergétiques ?|Les glucides, les lipides et les protéines|glucides,lipides,proteines
+b|Quelles sont les trois grandes familles de nutriments énergétiques ?|Les glucides, les lipides et les protéines|
 b|Quel trouble nutritionnel est provoqué par un apport énergétique insuffisant et prolongé ?|La sous-nutrition|sous nutrition
-b|Comment appelle-t-on un état résultant d’un excès ou d’un déséquilibre alimentaire ?|La malnutrition|malnutrition
-b|Quel nutriment est la principale source d’énergie immédiate de l’organisme ?|Les glucides|glucides`);
-var st={cats:{0:1,1:1,2:1,3:1,4:1,5:1,6:1},type:"all",len:20,list:[],i:0,score:0,wrong:[],done:false};
+b|Comment appelle-t-on un état résultant d’un excès ou d’un déséquilibre alimentaire ?|La malnutrition|malnutrition`);
+addRaw(7,`y|En quelle année a éclaté la Première Guerre mondiale ?|1914|1914
+y|En quelle année s’est terminée la Première Guerre mondiale ?|1918|1918
+y|Quand l’armistice a-t-il mis fin à la Première Guerre mondiale ?|11 novembre 1918|11 novembre
+y|En quelle année a été signé le traité de Versailles ?|1919|1919
+y|En quelle année a commencé la Seconde Guerre mondiale ?|1939|1939
+y|En quelle année s’est terminée la Seconde Guerre mondiale ?|1945|1945
+y|Quand les Allemands ont-ils capitulé en Europe ?|8 mai 1945|8 mai
+y|Quand a eu lieu l’attaque japonaise de Pearl Harbor ?|7 décembre 1941|7 decembre
+y|Quand Hiroshima a-t-elle été bombardée ?|6 août 1945|6 aout
+y|Quand Nagasaki a-t-elle été bombardée ?|9 août 1945|9 aout
+y|Quand a eu lieu le débarquement de Normandie ?|6 juin 1944|6 juin
+y|En quelle année a commencé la guerre de Sécession ?|1861|1861
+y|En quelle année s’est terminée la guerre de Sécession ?|1865|1865
+y|En quelle année Lincoln a-t-il proclamé l’émancipation des esclaves ?|1863|1863
+y|En quelle année a eu lieu la Révolution française ?|1789|1789
+y|Quand le mur de Berlin est-il tombé ?|1989|1989
+y|En quelle année l’URSS s’est-elle dissoute ?|1991|1991
+y|En quelle année ont eu lieu les attentats du 11 septembre ?|2001|2001
+y|Quand a eu lieu la cérémonie du Bois-Caïman ?|Août 1791|1791
+y|En quelle année Toussaint Louverture est-il mort au fort de Joux ?|1803|1803
+y|Quand a eu lieu la bataille de Vertières ?|18 novembre 1803|18 novembre
+y|Quand Dessalines a-t-il été couronné empereur Jacques Ier ?|8 octobre 1804|8 octobre
+y|En quelle année Dessalines a-t-il été assassiné au Pont-Rouge ?|1806|1806
+y|En quelle année Boyer a-t-il réuni l’île entière sous l’autorité d’Haïti ?|1822|1822
+y|En quelle année Haïti a-t-elle accepté de payer l’indemnité exigée par la France ?|1825|1825
+y|En quelle année Henri Christophe est-il mort ?|1820|1820
+y|En quelle année Faustin Soulouque s’est-il fait proclamer empereur ?|1849|1849
+y|En quelle année le Concordat avec le Saint-Siège a-t-il été signé sous Geffrard ?|1860|1860
+y|En quelle année a éclaté l’affaire Lüders ?|1897|1897
+y|En quelle année l’occupation américaine d’Haïti a-t-elle commencé ?|1915|1915
+y|En quelle année l’occupation américaine d’Haïti a-t-elle pris fin ?|1934|1934
+y|En quelle année Charlemagne Péralte a-t-il été tué ?|1919|1919
+y|En quelle année a eu lieu le massacre des Haïtiens en République dominicaine ?|1937|1937
+y|En quelle année François Duvalier est-il arrivé au pouvoir ?|1957|1957
+y|En quelle année Jean-Claude Duvalier a-t-il quitté le pays ?|1986|1986
+y|Quand a eu lieu le séisme qui a dévasté Port-au-Prince ?|12 janvier 2010|2010
+p|Qui a assassiné l’archiduc François-Ferdinand à Sarajevo ?|Gavrilo Princip|princip
+p|Qui dirigeait l’Allemagne nazie ?|Adolf Hitler|hitler
+p|Qui dirigeait l’Italie fasciste ?|Benito Mussolini|mussolini
+p|Qui dirigeait l’URSS pendant la Seconde Guerre mondiale ?|Joseph Staline|staline
+p|Qui était Premier ministre britannique pendant la guerre ?|Winston Churchill|churchill
+p|Qui a lancé l’appel du 18 juin 1940 ?|Charles de Gaulle|gaulle
+p|Quel président américain a décidé d’utiliser la bombe atomique ?|Harry Truman|truman
+p|Quel président américain dirigeait le pays lors de Pearl Harbor ?|Franklin Roosevelt|roosevelt
+p|Qui était l’empereur du Japon pendant la Seconde Guerre mondiale ?|Hirohito|hirohito
+p|Qui était président des États-Unis pendant la guerre de Sécession ?|Abraham Lincoln|lincoln
+p|Qui a assassiné Lincoln en 1865 ?|John Wilkes Booth|booth
+p|Qui commandait l’armée sudiste ?|Robert E. Lee|robert e lee
+p|Quel général du Nord a fini par vaincre le Sud ?|Ulysses Grant|grant
+p|Qui était le président des États confédérés du Sud ?|Jefferson Davis|davis
+p|Qui a mené la Révolution de Saint-Domingue et rédigé la Constitution de 1801 ?|Toussaint Louverture|louverture,toussaint
+p|Qui fut le premier chef d’Haïti indépendante ?|Jean-Jacques Dessalines|dessalines
+p|Qui était le roi du Nord, bâtisseur de la Citadelle Laferrière ?|Henri Christophe|christophe
+p|Qui dirigea la République de l’Ouest et du Sud, surnommé « Papa Bon Kè » ?|Alexandre Pétion|petion
+p|Quel président a réuni toute l’île d’Hispaniola en 1822 ?|Jean-Pierre Boyer|boyer
+p|Qui devint l’empereur Faustin Ier en 1849 ?|Faustin Soulouque|soulouque
+p|Quel président a signé le Concordat de 1860 et renversé Soulouque ?|Fabre Nicolas Geffrard|geffrard
+p|Quel chef paysan du Sud a mené le mouvement des Piquets en 1843-1844 ?|Jean-Jacques Acaau|acaau
+p|Qui a écrit De l’égalité des races humaines (1885) ?|Anténor Firmin|firmin
+p|Quel chef caco a résisté à l’occupation américaine et a été tué en 1919 ?|Charlemagne Péralte|peralte
+p|Quel président a été lynché en juillet 1915, avant le débarquement américain ?|Vilbrun Guillaume Sam|guillaume sam
+p|Quel président a gouverné Haïti de 1957 à 1971 ?|François Duvalier|duvalier
+p|Quel prêtre est devenu en 1990 le premier président élu après les Duvalier ?|Jean-Bertrand Aristide|aristide
+p|Quel dirigeant dominicain a ordonné le massacre de 1937 ?|Rafael Trujillo|trujillo
+p|Quel chef vodou a lancé la cérémonie du Bois-Caïman ?|Dutty Boukman|boukman
+p|Quelle femme a cousu le premier drapeau haïtien ?|Catherine Flon|flon
+p|Quel officier est célèbre pour sa bravoure à Vertières ?|François Capois, dit Capois-la-Mort|capois
+h|Qui étaient les Piquets ?|Des paysans armés du Sud, soulevés en 1843-1844 sous Acaau (l’Armée souffrante)|
+h|Qui étaient les Cacos ?|Des paysans-soldats du Nord qui ont fait et défait des gouvernements, puis combattu l’occupation|
+h|Qu’est-ce que le Concordat de 1860 ?|Un accord entre Haïti et le Saint-Siège qui organise l’Église catholique en Haïti|
+h|En quoi consistait l’affaire Lüders (1897) ?|Un ultimatum allemand après l’arrestation d’Émile Lüders, qui obligea Haïti à payer une indemnité|
+h|Quel pays a lancé l’ultimatum dans l’affaire Lüders ?|L’Allemagne|allemagne
+h|Quel pays a occupé Haïti de 1915 à 1934 ?|Les États-Unis|etats unis
+h|Comment s’appelait Haïti avant 1804 ?|Saint-Domingue|saint domingue
+h|Quel était le montant de l’indemnité exigée par Charles X en 1825 ?|150 millions de francs (réduits à 90 millions en 1838)|150
+h|Quelle forteresse domine le nord d’Haïti, œuvre d’Henri Christophe ?|La Citadelle Laferrière|citadelle
+h|Quel palais Christophe a-t-il fait construire à Milot ?|Le palais Sans-Souci|sans souci
+h|Dans quelle forteresse française est mort Toussaint Louverture ?|Le fort de Joux|joux
+h|Comment appelle-t-on la période de 1957 à 1986 en Haïti ?|La dictature des Duvalier|duvalier
+h|Que s’est-il passé en septembre 1991 en Haïti ?|Le coup d’État contre Aristide|aristide
+c|Quelle est la cause occasionnelle de la Première Guerre mondiale ?|L’assassinat de l’archiduc François-Ferdinand à Sarajevo|sarajevo,ferdinand
+c|Quelles sont les causes profondes de la Première Guerre mondiale ?|Nationalisme, impérialisme, course aux armements et système d’alliances|
+c|Quelles étaient les deux grandes alliances avant 1914 ?|La Triple-Entente et la Triple-Alliance|entente
+c|Quelle est la cause occasionnelle de la Seconde Guerre mondiale ?|L’invasion de la Pologne par l’Allemagne, le 1er septembre 1939|pologne
+c|Quelles sont les causes profondes de la Seconde Guerre mondiale ?|Le traité de Versailles, la crise de 1929, la montée des totalitarismes et l’échec de la SDN|
+c|Comment s’appelait l’alliance de l’Allemagne, de l’Italie et du Japon ?|L’Axe|axe
+c|Qu’est-ce que la SDN ?|La Société des Nations, créée en 1920, ancêtre de l’ONU|societe des nations
+c|Qu’est-ce que le traité de Versailles ?|Le traité de 1919 qui impose de lourdes sanctions à l’Allemagne|
+c|Quel événement a fait entrer les États-Unis dans la guerre en 1941 ?|L’attaque japonaise de Pearl Harbor|pearl
+c|Où se trouve Pearl Harbor ?|À Hawaï, sur l’île d’Oahu|hawai,oahu
+c|Pourquoi le Japon a-t-il attaqué Pearl Harbor ?|Pour détruire la flotte américaine du Pacifique, après l’embargo pétrolier|
+c|Comment appelait-on la bombe larguée sur Hiroshima ?|Little Boy|little boy
+c|Comment appelait-on la bombe larguée sur Nagasaki ?|Fat Man|fat man
+c|Comment s’appelait l’avion qui a largué la bombe sur Hiroshima ?|L’Enola Gay|enola
+c|Quelle est la cause profonde de la guerre de Sécession ?|Le désaccord sur l’esclavage et les différences économiques entre Nord et Sud|
+c|Quelle est la cause occasionnelle de la guerre de Sécession ?|L’élection de Lincoln en 1860 et la sécession des États du Sud|lincoln
+c|Quel combat a ouvert la guerre de Sécession en avril 1861 ?|L’attaque du fort Sumter|sumter
+c|Quel amendement a aboli l’esclavage aux États-Unis ?|Le 13e amendement|13
+c|Quelle bataille de 1863 est un tournant de la guerre de Sécession ?|Gettysburg|gettysburg
+c|Que s’est-il passé à Appomattox le 9 avril 1865 ?|La reddition du général Lee|lee,reddition
+c|Comment appelait-on le camp du Nord pendant la guerre de Sécession ?|L’Union|union
+c|Comment appelait-on le camp du Sud pendant la guerre de Sécession ?|La Confédération|confederation`);
+addRaw(2,`v|Quelle est la capitale de l’Allemagne ?|Berlin|berlin
+v|Quelle est la capitale de l’Italie ?|Rome|rome
+v|Quelle est la capitale de l’Espagne ?|Madrid|madrid
+v|Quelle est la capitale du Portugal ?|Lisbonne|lisbonne
+v|Quelle est la capitale de la Belgique ?|Bruxelles|bruxelles
+v|Quelle est la capitale de la Suisse ?|Berne|berne
+v|Quelle est la capitale du Royaume-Uni ?|Londres|londres
+v|Quelle est la capitale de la Russie ?|Moscou|moscou
+v|Quelle est la capitale de la Turquie ?|Ankara|ankara
+v|Quelle est la capitale du Canada ?|Ottawa|ottawa
+v|Quelle est la capitale des États-Unis ?|Washington D.C.|washington
+v|Quelle est la capitale du Mexique ?|Mexico|mexico
+v|Quelle est la capitale du Brésil ?|Brasilia|brasilia
+v|Quelle est la capitale de l’Argentine ?|Buenos Aires|buenos aires
+v|Quelle est la capitale de Cuba ?|La Havane|havane
+v|Quelle est la capitale de la République dominicaine ?|Saint-Domingue|saint domingue
+v|Quelle est la capitale de la Jamaïque ?|Kingston|kingston
+v|Quelle est la capitale des Bahamas ?|Nassau|nassau
+v|Quelle est la capitale de la Colombie ?|Bogota|bogota
+v|Quelle est la capitale de la Chine ?|Pékin|pekin,beijing
+v|Quelle est la capitale du Japon ?|Tokyo|tokyo
+v|Quelle est la capitale de l’Inde ?|New Delhi|delhi
+v|Quelle est la capitale de l’Australie ?|Canberra|canberra
+v|Quelle est la capitale de l’Égypte ?|Le Caire|caire
+v|Quelle est la capitale du Nigeria ?|Abuja|abuja
+v|Quelle est la capitale du Kenya ?|Nairobi|nairobi
+v|Quelle est la capitale de l’Éthiopie ?|Addis-Abeba|addis
+v|Quelle est la capitale du Maroc ?|Rabat|rabat
+v|Quelle est la capitale du Sénégal ?|Dakar|dakar
+v|Quelle est la capitale politique de la Côte d’Ivoire ?|Yamoussoukro|yamoussoukro
+v|Quelle est la capitale du Mali ?|Bamako|bamako
+v|Quelle est la capitale du Ghana ?|Accra|accra
+v|Quelle est la capitale de la RD Congo ?|Kinshasa|kinshasa
+v|Où siège l’Organisation mondiale de la santé ?|Genève|geneve
+v|Où siège l’UNESCO ?|Paris|paris
+v|Où siège l’OTAN ?|Bruxelles|bruxelles
+v|Où siège l’OPEP ?|Vienne|vienne
+v|Où siège la Cour pénale internationale ?|La Haye|haye
+v|Où siège le Fonds monétaire international ?|Washington D.C.|washington
+v|Dans quelle ville se trouve le siège de l’ONU ?|New York|new york
+v|Où siège la CARICOM ?|Georgetown (Guyana)|georgetown
+v|Où est né Napoléon Bonaparte ?|Ajaccio|ajaccio
+v|Où est mort Napoléon, en exil ?|Sainte-Hélène|helene
+v|Où Martin Luther King a-t-il été assassiné en 1968 ?|Memphis|memphis
+v|Dans quelle ville John F. Kennedy a-t-il été assassiné en 1963 ?|Dallas|dallas
+v|Où est né Albert Einstein ?|Ulm|ulm
+v|Où est née Marie Curie ?|Varsovie|varsovie
+v|Où est né Simón Bolívar ?|Caracas|caracas
+v|Où est né Victor Hugo ?|Besançon|besancon
+v|Où est né Léopold Sédar Senghor ?|Joal|joal
+v|Quel est le chef-lieu du département de l’Artibonite ?|Gonaïves|gonaives
+v|Quel est le chef-lieu du département du Nord ?|Cap-Haïtien|cap haitien
+v|Quel est le chef-lieu du département du Sud ?|Les Cayes|cayes
+v|Quel est le chef-lieu du département du Sud-Est ?|Jacmel|jacmel
+v|Quel est le chef-lieu de la Grand’Anse ?|Jérémie|jeremie
+v|Quel est le chef-lieu du département du Nord-Ouest ?|Port-de-Paix|port de paix
+v|Quel est le chef-lieu du département du Nord-Est ?|Fort-Liberté|fort liberte
+v|Quel est le chef-lieu du département du Centre ?|Hinche|hinche
+v|Quel est le chef-lieu du département des Nippes ?|Miragoâne|miragoane
+dep|Dans quel département se trouve Belladère ?|Le Centre|centre
+dep|Dans quel département se trouve Jacmel ?|Le Sud-Est|sud est
+dep|Dans quel département se trouve Jérémie ?|La Grand’Anse|grand
+dep|Dans quel département se trouvent les Gonaïves ?|L’Artibonite|artibonite
+dep|Dans quel département se trouve Miragoâne ?|Les Nippes|nippes
+dep|Dans quel département se trouve Fort-Liberté ?|Le Nord-Est|nord est
+dep|Dans quel département se trouve Port-de-Paix ?|Le Nord-Ouest|nord ouest
+dep|Dans quel département se trouvent Les Cayes ?|Le Sud|
+dep|Dans quel département se trouve le Cap-Haïtien ?|Le Nord|
+m|Quelle est la monnaie de la Russie ?|Le rouble|rouble
+m|Quelle est la monnaie de la Chine ?|Le yuan (renminbi)|yuan,renminbi
+m|Quelle est la monnaie de l’Inde ?|La roupie|roupie
+m|Quelle est la monnaie de la Suisse ?|Le franc suisse|franc
+m|Quelle est la monnaie du Mexique ?|Le peso mexicain|peso
+m|Quelle est la monnaie du Brésil ?|Le réal|real
+m|Quelle est la monnaie du Canada ?|Le dollar canadien|dollar
+m|Quelle est la monnaie du Nigeria ?|Le naira|naira
+m|Quelle est la monnaie du Maroc ?|Le dirham|dirham
+m|Quelle est la monnaie de l’Arabie saoudite ?|Le riyal|riyal
+m|Quelle est la monnaie de la Turquie ?|La livre turque|livre
+m|Quelle est la monnaie de la Corée du Sud ?|Le won|won
+m|Quelle est la monnaie de l’Afrique du Sud ?|Le rand|rand
+m|Quelle est la monnaie du Ghana ?|Le cedi|cedi
+m|Quelle est la monnaie utilisée au Sénégal et dans l’UEMOA ?|Le franc CFA|cfa
+m|Quelle est la monnaie de la République dominicaine ?|Le peso dominicain|peso
+z|Quel pays a un drapeau blanc avec une feuille d’érable rouge ?|Le Canada|canada
+z|Quel pays a un drapeau blanc avec un disque rouge au centre ?|Le Japon|japon
+z|Quel pays a un drapeau noir, rouge et or en bandes horizontales ?|L’Allemagne|allemagne
+z|Quel pays a un drapeau rouge avec une croix blanche ?|La Suisse|suisse
+z|Quel pays a un drapeau vert avec un losange jaune et un globe bleu ?|Le Brésil|bresil
+z|Quel pays a un drapeau vert, blanc et orange (de gauche à droite) ?|L’Irlande|irlande
+z|Quel pays a un drapeau vert, blanc et rouge en bandes verticales, sans emblème ?|L’Italie|italie
+z|Quel pays a un drapeau avec 13 bandes rouges et blanches et 50 étoiles ?|Les États-Unis|etats unis
+z|Quel pays a un drapeau bleu, blanc, rouge en bandes verticales ?|La France|france
+z|Quel pays a un drapeau avec un triangle rouge et une étoile blanche, et des bandes bleues et blanches ?|Cuba|cuba
+z|Quel pays a un drapeau horizontal bleu et rouge avec des armoiries au centre ?|Haïti|haiti
+z|Quel pays a pour hymne « La Marseillaise » ?|La France|france
+z|Quel pays a pour hymne « La Dessalinienne » ?|Haïti|haiti
+z|Quel pays a pour hymne « The Star-Spangled Banner » ?|Les États-Unis|etats unis
+z|Quel pays a pour hymne « La Bayamesa » ?|Cuba|cuba
+z|Quel pays a pour hymne « Kimigayo » ?|Le Japon|japon
+z|Quel pays a pour hymne « L’Abidjanaise » ?|La Côte d’Ivoire|cote d ivoire
+z|Quel pays a pour hymne « Il Canto degli Italiani » ?|L’Italie|italie
+h|Quel est le titre de l’hymne national d’Haïti ?|La Dessalinienne|dessalinienne
+h|Quel est le titre de l’hymne national de la France ?|La Marseillaise|marseillaise
+h|Quel est le titre de l’hymne national du Canada ?|Ô Canada|o canada
+h|Quel est le titre de l’hymne national du Royaume-Uni ?|God Save the King|god save
+h|Quel est le titre de l’hymne national de Cuba ?|La Bayamesa|bayamesa
+h|Quel est le titre de l’hymne national des États-Unis ?|The Star-Spangled Banner|star spangled
+h|Quel est le titre de l’hymne national du Sénégal ?|Le Lion rouge|lion rouge
+h|Quel est le titre de l’hymne national de la Côte d’Ivoire ?|L’Abidjanaise|abidjanaise
+h|Quel est le titre de l’hymne national de l’Allemagne ?|Das Lied der Deutschen|lied der deutschen
+s|Que signifie le sigle OTAN ?|Organisation du traité de l’Atlantique Nord|traite de l atlantique nord
+s|Que signifie le sigle UA ?|Union africaine|union africaine
+s|Que signifie le sigle UE ?|Union européenne|union europeenne
+s|Que signifie le sigle OEA ?|Organisation des États américains|etats americains
+s|Que signifie le sigle CARICOM ?|Communauté des Caraïbes|communaute
+s|Que signifie le sigle OMS ?|Organisation mondiale de la santé|organisation mondiale de la sante
+s|Que signifie le sigle UNESCO ?|Organisation des Nations unies pour l’éducation, la science et la culture|education
+s|Que signifie le sigle UNICEF ?|Fonds des Nations unies pour l’enfance|enfance
+s|Que signifie le sigle FAO ?|Organisation des Nations unies pour l’alimentation et l’agriculture|alimentation
+s|Que signifie le sigle OPEP ?|Organisation des pays exportateurs de pétrole|exportateurs
+s|Que signifie le sigle OIF ?|Organisation internationale de la Francophonie|francophonie
+s|Que signifie le sigle BID ?|Banque interaméricaine de développement|interamericaine
+s|Que signifie le sigle CEDEAO ?|Communauté économique des États de l’Afrique de l’Ouest|afrique de l ouest
+s|Que signifie le sigle OIT ?|Organisation internationale du travail|travail
+s|Que signifie le sigle HCR ?|Haut-Commissariat des Nations unies pour les réfugiés|refugies
+s|Que signifie le sigle PAM ?|Programme alimentaire mondial|alimentaire
+s|Que signifie le sigle ONG ?|Organisation non gouvernementale|non gouvernementale
+s|Que signifie le sigle CICR ?|Comité international de la Croix-Rouge|croix rouge
+s|Que signifie le sigle PNUD ?|Programme des Nations unies pour le développement|developpement
+s|Que signifie le sigle CPI ?|Cour pénale internationale|cour penale internationale
+y|En quelle année l’ONU a-t-elle été créée ?|1945|1945
+y|En quelle année l’OTAN a-t-elle été créée ?|1949|1949
+y|En quelle année l’OEA a-t-elle été créée ?|1948|1948
+y|En quelle année l’OMS a-t-elle été créée ?|1948|1948
+y|En quelle année l’Union africaine a-t-elle été créée ?|2002|2002
+y|En quelle année la CARICOM a-t-elle été créée ?|1973|1973
+y|En quelle année l’OPEP a-t-elle été créée ?|1960|1960
+y|En quelle année la Société des Nations a-t-elle été créée ?|1920|1920
+y|En quelle année Christophe Colomb a-t-il atteint l’Amérique ?|1492|1492
+y|En quelle année les États-Unis ont-ils proclamé leur indépendance ?|1776|1776
+y|En quelle année a eu lieu la Révolution russe ?|1917|1917
+y|En quelle année l’Inde est-elle devenue indépendante ?|1947|1947
+y|En quelle année le Ghana est-il devenu indépendant, premier pays d’Afrique subsaharienne ?|1957|1957
+y|En quelle année la Déclaration universelle des droits de l’homme a-t-elle été adoptée ?|1948|1948
+y|En quelle année l’homme a-t-il marché sur la Lune pour la première fois ?|1969|1969
+y|En quelle année Nelson Mandela est-il devenu président de l’Afrique du Sud ?|1994|1994
+y|En quelle année Barack Obama a-t-il été élu président ?|2008|2008
+y|En quelle année le Titanic a-t-il coulé ?|1912|1912
+y|En quelle année Napoléon est-il mort ?|1821|1821
+y|En quelle année Nelson Mandela est-il mort ?|2013|2013
+y|En quelle année Thomas Sankara a-t-il été assassiné ?|1987|1987
+y|En quelle année la République populaire de Chine a-t-elle été proclamée ?|1949|1949
+w|Quelle guerre a divisé la péninsule coréenne de 1950 à 1953 ?|La guerre de Corée|
+w|Quelle guerre a duré de 1955 à 1975 entre le Nord et le Sud d’un pays d’Asie du Sud-Est ?|La guerre du Viêtnam|vietnam
+w|Quelle guerre a opposé la France et l’Angleterre de 1337 à 1453 ?|La guerre de Cent Ans|cent ans
+w|Quelle guerre a mené à l’indépendance de l’Algérie (1954-1962) ?|La guerre d’Algérie|
+w|Quelle guerre a opposé Israël à ses voisins arabes en juin 1967 ?|La guerre des Six Jours|six jours
+w|Quelle guerre idéologique a opposé les États-Unis et l’URSS de 1947 à 1991 ?|La guerre froide|froide
+w|Quelle guerre a opposé la France à la Prusse en 1870 ?|La guerre franco-prussienne|franco
+w|Quelle guerre a opposé l’Argentine et le Royaume-Uni en 1982 ?|La guerre des Malouines|malouines
+w|Quelle guerre de 1991 a opposé une coalition menée par les États-Unis à l’Irak ?|La guerre du Golfe|golfe
+per|Qui a atteint l’Amérique en 1492 au service de l’Espagne ?|Christophe Colomb|colomb
+per|Qui fut le premier président des États-Unis ?|George Washington|washington
+per|Qui fut le premier président noir des États-Unis ?|Barack Obama|obama
+per|Qui a lutté contre l’apartheid avant de devenir président de l’Afrique du Sud ?|Nelson Mandela|mandela
+per|Qui fut le père de l’indépendance de l’Inde, apôtre de la non-violence ?|Mahatma Gandhi|gandhi
+per|Qui a prononcé « I have a dream » en 1963 ?|Martin Luther King|king
+per|Qui fut le premier président du Sénégal indépendant, poète ?|Léopold Sédar Senghor|senghor
+per|Qui fut le premier dirigeant du Ghana indépendant ?|Kwame Nkrumah|nkrumah
+per|Qui a libéré une grande partie de l’Amérique du Sud de la domination espagnole ?|Simón Bolívar|bolivar
+per|Qui a formulé la théorie de la relativité ?|Albert Einstein|einstein
+per|Qui a formulé la loi de la gravitation universelle ?|Isaac Newton|newton
+per|Qui a découvert le radium et le polonium ?|Marie Curie|curie
+per|Qui a mis au point le vaccin contre la rage ?|Louis Pasteur|pasteur
+per|Qui a peint La Joconde ?|Léonard de Vinci|vinci
+per|Qui a écrit Les Misérables ?|Victor Hugo|hugo
+per|Qui s’est fait couronner empereur des Français en 1804 ?|Napoléon Bonaparte|napoleon
+per|Qui a fondé la Croix-Rouge ?|Henri Dunant|dunant
+per|Qui a écrit les paroles de La Dessalinienne ?|Justin Lhérisson|lherisson
+per|Qui a composé la musique de La Dessalinienne ?|Nicolas Geffrard|geffrard
+per|Qui fut le premier homme dans l’espace en 1961 ?|Youri Gagarine|gagarine
+per|Qui fut le premier homme à marcher sur la Lune ?|Neil Armstrong|armstrong
+per|Qui a proclamé la République populaire de Chine en 1949 ?|Mao Zedong|mao
+per|Qui fut la première femme Premier ministre du Royaume-Uni ?|Margaret Thatcher|thatcher
+per|Qui a dirigé la Révolution cubaine de 1959 ?|Fidel Castro|castro
+per|Qui fut le premier Premier ministre du Congo indépendant, assassiné en 1961 ?|Patrice Lumumba|lumumba
+per|Qui était surnommé le « Che africain », président du Burkina Faso ?|Thomas Sankara|sankara
+f|Combien de pays sont membres de l’ONU ?|193|193
+f|Combien de membres permanents compte le Conseil de sécurité de l’ONU ?|5|
+f|Combien de pays compte l’Union européenne ?|27|27
+f|Combien de départements géographiques compte Haïti ?|10|
+f|Combien d’États composent les États-Unis ?|50|50
+g|Quel est le plus grand océan du monde ?|Le Pacifique|pacifique
+g|Quelle est la plus haute montagne du monde ?|L’Everest|everest
+g|Quel est le plus grand pays du monde par sa superficie ?|La Russie|russie
+g|Quel est le plus grand désert chaud du monde ?|Le Sahara|sahara
+g|Quel est le plus petit pays du monde ?|Le Vatican|vatican
+g|Quel est le pays le plus peuplé du monde ?|L’Inde|inde
+g|Quelle île partagent Haïti et la République dominicaine ?|Hispaniola|hispaniola
+g|Quel est le plus long fleuve d’Amérique du Sud, qui traverse le Brésil ?|L’Amazone|amazone`);
+var st={cats:{0:1,1:1,2:1,3:1,4:1,5:1,6:1,7:1},type:"all",len:20,list:[],i:0,score:0,wrong:[],done:false};
 function $(i){return document.getElementById(i)}
 function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
 function pool(){return Q.filter(function(x){return st.cats[x.c]&&(x.g?(st.type!=="e"||x.k):(st.type==="all"||st.type===x.t))})}
@@ -397,7 +718,7 @@ function ask(){
   $("pn").textContent="Question "+(st.i+1)+" sur "+st.list.length;
   $("qc").textContent=CATS[q.c];$("qt").textContent=q.q;$("fb").innerHTML="";$("next").classList.add("hide");
   var box=$("qa");box.innerHTML="";
-  if(q.g&&q.t==="q"){var ds=shuf(Q.filter(function(x){return x.g===q.g&&x.c===q.c&&x.r!==q.r}).map(function(x){return x.r}));ds=ds.filter(function(v,i){return ds.indexOf(v)===i}).slice(0,3);q.o=shuf(ds.concat([q.r]));q.a=q.o.indexOf(q.r)}
+  if(q.g&&q.t==="q"){var ds=shuf(Q.filter(function(x){return x.g===q.g&&x.c===q.c&&x.r!==q.r}).map(function(x){return x.r}));ds=ds.filter(function(v,i){return ds.indexOf(v)===i}).map(function(v){return{v:v,s:(v.split(" ")[0]===q.r.split(" ")[0]?0:60)+Math.abs(v.length-q.r.length)+Math.random()*40}}).sort(function(x,y){return x.s-y.s}).slice(0,3).map(function(o){return o.v});q.o=shuf(ds.concat([q.r]));q.a=q.o.indexOf(q.r)}
   if(q.t==="q"){
     q.ord=shuf(q.o.map(function(_,k){return k}));
     q.ord.forEach(function(k){var b=document.createElement("button");b.className="opt";b.textContent=q.o[k];b.onclick=function(){answer(k===q.a,q,b)};box.appendChild(b)});
