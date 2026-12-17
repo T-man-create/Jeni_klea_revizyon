@@ -29,6 +29,7 @@ input[type=text]{width:100%;padding:12px;border:1px solid var(--bd);border-radiu
 .cat{font-size:.8rem;font-weight:700;color:var(--ac);text-transform:uppercase;letter-spacing:.04em}
 .big{font-size:2.6rem;font-weight:800;margin:.1em 0}
 .hide{display:none}
+.flag svg{width:min(260px,80%);height:auto;display:block;margin:6px 0 12px;border:1px solid var(--bd);border-radius:6px}
 .school{text-align:center;background:var(--ac);color:var(--acx);border-radius:14px;padding:18px 14px;margin-bottom:12px}.school .crest{font-size:1.6rem;line-height:1}.school .sn{font-size:1.25rem;font-weight:800;line-height:1.25;margin-top:4px}.school .motto{margin-top:8px;letter-spacing:.12em;text-transform:uppercase;font-size:.82rem;font-weight:600;opacity:.92}
 </style>
 </head>
@@ -56,7 +57,7 @@ input[type=text]{width:100%;padding:12px;border:1px solid var(--bd);border-radiu
   <p class="mu" id="pn"></p>
   <div class="card">
     <div class="cat" id="qc"></div>
-    <h2 id="qt"></h2>
+    <h2 id="qt"></h2><div id="qi" class="flag"></div>
     <div id="qa"></div>
     <div id="fb"></div>
     <button class="btn hide" id="next">Suivant</button>
@@ -120,7 +121,7 @@ var Q=[
 {c:2,t:"q",q:"Quel écrivain haïtien est l’auteur de « Gouverneurs de la rosée » ?",o:["Jacques Stephen Alexis","Jacques Roumain","Frankétienne","Dany Laferrière"],a:1,e:"Jacques Roumain (1944), roman majeur de la littérature haïtienne.",s:""},
 {c:2,t:"q",q:"Où se trouve le siège de l’Union africaine ?",o:["Nairobi","Addis-Abeba","Dakar","Abuja"],a:1,e:"L’UA a son siège en Éthiopie, à Addis-Abeba.",s:""}
 ];
-function addRaw(c,txt){txt.trim().split("\n").forEach(function(l){var p=l.split("|");if(p.length<3)return;Q.push({c:c,t:"q",g:p[0],q:p[1],r:p[2],k:p[3]?p[3].split(","):null,s:"",e:""})})}
+function addRaw(c,txt){txt.trim().split("\n").forEach(function(l){var p=l.split("|");if(p.length<3)return;Q.push({c:c,t:"q",g:p[0],q:p[1],r:p[2],k:p[3]?p[3].split(","):null,img:p[4]||null,s:"",e:""})})}
 // format : groupe|question|réponse|mots-clés acceptés (sans accents, facultatif)
 addRaw(3,`p|Qui est considéré comme le père de la philosophie occidentale ?|Socrate|socrate
 p|Qui était le maître de Platon ?|Socrate|socrate
@@ -583,17 +584,6 @@ m|Quelle est la monnaie de l’Afrique du Sud ?|Le rand|rand
 m|Quelle est la monnaie du Ghana ?|Le cedi|cedi
 m|Quelle est la monnaie utilisée au Sénégal et dans l’UEMOA ?|Le franc CFA|cfa
 m|Quelle est la monnaie de la République dominicaine ?|Le peso dominicain|peso
-z|Quel pays a un drapeau blanc avec une feuille d’érable rouge ?|Le Canada|canada
-z|Quel pays a un drapeau blanc avec un disque rouge au centre ?|Le Japon|japon
-z|Quel pays a un drapeau noir, rouge et or en bandes horizontales ?|L’Allemagne|allemagne
-z|Quel pays a un drapeau rouge avec une croix blanche ?|La Suisse|suisse
-z|Quel pays a un drapeau vert avec un losange jaune et un globe bleu ?|Le Brésil|bresil
-z|Quel pays a un drapeau vert, blanc et orange (de gauche à droite) ?|L’Irlande|irlande
-z|Quel pays a un drapeau vert, blanc et rouge en bandes verticales, sans emblème ?|L’Italie|italie
-z|Quel pays a un drapeau avec 13 bandes rouges et blanches et 50 étoiles ?|Les États-Unis|etats unis
-z|Quel pays a un drapeau bleu, blanc, rouge en bandes verticales ?|La France|france
-z|Quel pays a un drapeau avec un triangle rouge et une étoile blanche, et des bandes bleues et blanches ?|Cuba|cuba
-z|Quel pays a un drapeau horizontal bleu et rouge avec des armoiries au centre ?|Haïti|haiti
 z|Quel pays a pour hymne « La Marseillaise » ?|La France|france
 z|Quel pays a pour hymne « La Dessalinienne » ?|Haïti|haiti
 z|Quel pays a pour hymne « The Star-Spangled Banner » ?|Les États-Unis|etats unis
@@ -804,6 +794,77 @@ cp|Complète : Les maisons circulaires des Taïnos s’appelaient des ...|ajoupa
 cp|Complète : Le partage des terres entre Espagnols s’appelait les ...|repartimientos|repartimientos
 cp|Complète : Les prêtres des Taïnos, aussi médecins, s’appelaient les ...|Butios|butios`);
 for(var _i=_n;_i<Q.length;_i++)Q[_i].s="Odette Roy Fombrun, Histoire d’Haïti, chap. I à VIII";
+
+function F(i,v){return '<svg viewBox="'+(v||'0 0 90 60')+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Drapeau à identifier">'+i+'</svg>'}
+function R(x,y,w,h,c){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>'}
+function V(a){return a.map(function(c,i){return R(i*30,0,30.3,60,c)}).join('')}
+function H(a){var n=a.length;return a.map(function(c,i){return R(0,i*60/n,90,60/n+.3,c)}).join('')}
+function S(cx,cy,r,c,o){var p=[];for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.382:r;p.push((cx+q*Math.cos(a)).toFixed(1)+","+(cy+q*Math.sin(a)).toFixed(1))}return '<polygon points="'+p.join(" ")+'" fill="'+(o?"none":c)+'"'+(o?' stroke="'+c+'" stroke-width="2"':"")+'/>'}
+function C(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+var FLAGS={
+fr:F(V(["#0055A4","#fff","#EF4135"])),
+de:F(H(["#000","#DD0000","#FFCE00"])),
+it:F(V(["#009246","#fff","#CE2B37"])),
+ie:F(V(["#169B62","#fff","#FF883E"])),
+be:F(V(["#000","#FAE042","#ED2939"])),
+ru:F(H(["#fff","#0039A6","#D52B1E"])),
+ar:F(H(["#74ACDF","#fff","#74ACDF"])+C(45,30,5,"#F6B40E")),
+ng:F(V(["#008751","#fff","#008751"])),
+ci:F(V(["#F77F00","#fff","#009E60"])),
+sn:F(V(["#00853F","#FDEF42","#E31B23"])+S(45,30,9,"#00853F")),
+ml:F(V(["#14B53A","#FCD116","#CE1126"])),
+mx:F(V(["#006847","#fff","#CE1126"])+C(45,30,8,"#8C6B3F")),
+eg:F(H(["#CE1126","#fff","#000"])+C(45,30,4,"#C09300")),
+gh:F(H(["#CE1126","#FCD116","#006B3F"])+S(45,30,7,"#000")),
+co:F(R(0,0,90,30,"#FCD116")+R(0,30,90,15,"#003893")+R(0,45,90,15,"#CE1126")),
+jp:F(R(0,0,90,60,"#fff")+C(45,30,18,"#BC002D")),
+ch:F(R(0,0,60,60,"#D52B1E")+R(25,10,10,40,"#fff")+R(10,25,40,10,"#fff"),"0 0 60 60"),
+ht:F(R(0,0,90,30,"#00209F")+R(0,30,90,30,"#D21034")+R(27,21,36,18,"#fff")+R(41,25,8,10,"#016A16")),
+cu:F(H(["#002A8F","#fff","#002A8F","#fff","#002A8F"])+'<polygon points="0,0 39,30 0,60" fill="#CF142B"/>'+S(12,30,8,"#fff")),
+es:F(R(0,0,90,60,"#AA151B")+R(0,15,90,30,"#F1BF00")),
+cn:F(R(0,0,90,60,"#DE2910")+S(15,15,9,"#FFDE00")+S(30,6,3,"#FFDE00")+S(36,13,3,"#FFDE00")+S(36,22,3,"#FFDE00")+S(30,29,3,"#FFDE00")),
+in:F(H(["#FF9933","#fff","#138808"])+'<circle cx="45" cy="30" r="8" fill="none" stroke="#000080" stroke-width="1.5"/>'+C(45,30,1.5,"#000080")),
+br:F(R(0,0,90,60,"#009C3B")+'<polygon points="45,6 84,30 45,54 6,30" fill="#FFDF00"/>'+C(45,30,14,"#002776")+'<path d="M31 32 Q45 26 59 30" stroke="#fff" stroke-width="2.5" fill="none"/>'),
+gb:F(R(0,0,90,60,"#012169")+'<path d="M0 0L90 60M90 0L0 60" stroke="#fff" stroke-width="10"/><path d="M0 0L90 60M90 0L0 60" stroke="#C8102E" stroke-width="4"/><path d="M45 0V60M0 30H90" stroke="#fff" stroke-width="18"/><path d="M45 0V60M0 30H90" stroke="#C8102E" stroke-width="10"/>'),
+dom:F(R(0,0,45,30,"#002D62")+R(45,0,45,30,"#CE1126")+R(0,30,45,30,"#CE1126")+R(45,30,45,30,"#002D62")+R(41,0,8,60,"#fff")+R(0,26,90,8,"#fff")),
+jm:F(R(0,0,90,60,"#009B3A")+'<polygon points="0,0 45,30 0,60" fill="#000"/><polygon points="90,0 45,30 90,60" fill="#000"/><path d="M0 0L90 60M90 0L0 60" stroke="#FED100" stroke-width="8"/>'),
+ma:F(R(0,0,90,60,"#C1272D")+S(45,31,13,"#006233",1)),
+tr:F(R(0,0,90,60,"#E30A17")+C(35,30,15,"#fff")+C(39,30,12,"#E30A17")+S(54,30,7,"#fff")),
+bs:F(R(0,0,90,20,"#00778B")+R(0,20,90,20,"#FFC72C")+R(0,40,90,20,"#00778B")+'<polygon points="0,0 36,30 0,60" fill="#000"/>'),
+us:(function(){var s="";for(var i=0;i<13;i++)s+=R(0,i*60/13,90,60/13+.2,i%2?"#fff":"#B22234");s+=R(0,0,38,32.3,"#3C3B6E");for(var r=0;r<5;r++)for(var c=0;c<6;c++)s+=C(4+c*6.2,4+r*6.2,1.3,"#fff");return F(s)})(),
+ca:F(R(0,0,120,60,"#fff")+R(0,0,30,60,"#D52B1E")+R(90,0,30,60,"#D52B1E")+'<polygon fill="#D52B1E" points="60,8 65,19 70,15 68,28 76,22 78,28 86,26 83,35 88,38 73,47 75,52 62,50 61,57 59,57 58,50 45,52 47,47 32,38 37,35 34,26 42,28 44,22 52,28 50,15 55,19"/>',"0 0 120 60")
+};
+addRaw(2,`fl|\u00c0 quel pays appartient ce drapeau ?|Ha\u00efti|haiti|ht
+fl|\u00c0 quel pays appartient ce drapeau ?|La France|france|fr
+fl|\u00c0 quel pays appartient ce drapeau ?|Le Japon|japon|jp
+fl|\u00c0 quel pays appartient ce drapeau ?|Le Canada|canada|ca
+fl|\u00c0 quel pays appartient ce drapeau ?|Les \u00c9tats-Unis|etats unis|us
+fl|\u00c0 quel pays appartient ce drapeau ?|Le Br\u00e9sil|bresil|br
+fl|\u00c0 quel pays appartient ce drapeau ?|L\u2019Allemagne|allemagne|de
+fl|\u00c0 quel pays appartient ce drapeau ?|L\u2019Italie|italie|it
+fl|\u00c0 quel pays appartient ce drapeau ?|L\u2019Irlande|irlande|ie
+fl|\u00c0 quel pays appartient ce drapeau ?|La Suisse|suisse|ch
+fl|\u00c0 quel pays appartient ce drapeau ?|Cuba|cuba|cu
+fl|\u00c0 quel pays appartient ce drapeau ?|Le Royaume-Uni|royaume uni,angleterre|gb
+fl|\u00c0 quel pays appartient ce drapeau ?|L\u2019Espagne|espagne|es
+fl|\u00c0 quel pays appartient ce drapeau ?|Le Mexique|mexique|mx
+fl|\u00c0 quel pays appartient ce drapeau ?|La Chine|chine|cn
+fl|\u00c0 quel pays appartient ce drapeau ?|La Russie|russie|ru
+fl|\u00c0 quel pays appartient ce drapeau ?|L\u2019Inde|inde|in
+fl|\u00c0 quel pays appartient ce drapeau ?|La R\u00e9publique dominicaine|dominicaine|dom
+fl|\u00c0 quel pays appartient ce drapeau ?|La Jama\u00efque|jamaique|jm
+fl|\u00c0 quel pays appartient ce drapeau ?|La Belgique|belgique|be
+fl|\u00c0 quel pays appartient ce drapeau ?|Le S\u00e9n\u00e9gal|senegal|sn
+fl|\u00c0 quel pays appartient ce drapeau ?|La C\u00f4te d\u2019Ivoire|ivoire|ci
+fl|\u00c0 quel pays appartient ce drapeau ?|Le Nigeria|nigeria|ng
+fl|\u00c0 quel pays appartient ce drapeau ?|Le Maroc|maroc|ma
+fl|\u00c0 quel pays appartient ce drapeau ?|L\u2019\u00c9gypte|egypte|eg
+fl|\u00c0 quel pays appartient ce drapeau ?|L\u2019Argentine|argentine|ar
+fl|\u00c0 quel pays appartient ce drapeau ?|La Colombie|colombie|co
+fl|\u00c0 quel pays appartient ce drapeau ?|La Turquie|turquie|tr
+fl|\u00c0 quel pays appartient ce drapeau ?|Les Bahamas|bahamas|bs
+fl|\u00c0 quel pays appartient ce drapeau ?|Le Ghana|ghana|gh
+fl|\u00c0 quel pays appartient ce drapeau ?|Le Mali|mali|ml`);
 var st={cats:{0:1,1:1,2:1,3:1,4:1,5:1,6:1,7:1},type:"all",len:20,list:[],i:0,score:0,wrong:[],done:false};
 function $(i){return document.getElementById(i)}
 function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
@@ -820,7 +881,7 @@ function ask(){
   var q=st.list[st.i];st.done=false;
   $("pb").style.width=(st.i/st.list.length*100)+"%";
   $("pn").textContent="Question "+(st.i+1)+" sur "+st.list.length;
-  $("qc").textContent=CATS[q.c];$("qt").textContent=q.q;$("fb").innerHTML="";$("next").classList.add("hide");
+  $("qc").textContent=CATS[q.c];$("qt").textContent=q.q;$("qi").innerHTML=(q.img&&FLAGS[q.img])?FLAGS[q.img]:"";$("fb").innerHTML="";$("next").classList.add("hide");
   var box=$("qa");box.innerHTML="";
   if(q.g&&q.t==="q"){var ds=shuf(Q.filter(function(x){return x.g===q.g&&x.c===q.c&&x.r!==q.r}).map(function(x){return x.r}));ds=ds.filter(function(v,i){return ds.indexOf(v)===i}).map(function(v){return{v:v,s:(v.split(" ")[0]===q.r.split(" ")[0]?0:60)+Math.abs(v.length-q.r.length)+Math.random()*40}}).sort(function(x,y){return x.s-y.s}).slice(0,3).map(function(o){return o.v});q.o=shuf(ds.concat([q.r]));q.a=q.o.indexOf(q.r)}
   if(q.t==="q"){
